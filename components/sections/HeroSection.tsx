@@ -178,7 +178,11 @@ export function HeroSection() {
                 Explore My Work
               </Button>
             </a>
-            <a href="/Adham-ElGazoly.pdf" download className="w-full sm:w-auto">
+            <a
+              href="/Adham-ElGazoly-Resume.pdf"
+              download
+              className="w-full sm:w-auto"
+            >
               <Button
                 variant="outline"
                 size="lg"
