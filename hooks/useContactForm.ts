@@ -23,8 +23,6 @@ async function sendContactForm(formData: ContactFormData) {
       body: JSON.stringify(formData),
     });
 
-    console.log("Response status:", response.status);
-    console.log("Response ok:", response.ok);
 
     if (!response.ok) {
       const errorText = await response.text();
@@ -77,27 +75,23 @@ export function useContactForm() {
     return true;
   };
 
-  const submitForm = async (e: React.MouseEvent<HTMLButtonElement>) => {
+  const submitForm = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    if (!validateForm()) return;
+    if (isSubmitting || !validateForm()) return;
 
     setIsSubmitting(true);
-
+    const toastId = toast.loading("Sending message...");
     try {
-      toast.promise(sendContactForm(formData), {
-        loading: "Sending message...",
-        success: () => {
-          resetForm();
-          return "Message sent successfully!";
-        },
-        error: (error) => {
-          console.error("Form submission error:", error);
-          return error.message || "Failed to send message. Please try again.";
-        },
-      });
+      await sendContactForm(formData);
+      toast.success("Message sent — thanks for reaching out!", { id: toastId });
+      resetForm();
     } catch (error) {
-      console.error("Form submission error:", error);
+      toast.error(
+        error instanceof Error && error.message
+          ? error.message
+          : "Failed to send message. Please email me directly.",
+        { id: toastId }
+      );
     } finally {
       setIsSubmitting(false);
     }

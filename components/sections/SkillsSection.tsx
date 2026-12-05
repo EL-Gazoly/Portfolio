@@ -1,55 +1,100 @@
 "use client";
 
-import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { motion } from "framer-motion";
+import { Accent, Reveal, SectionHeading } from "@/components/common";
+import { TiltCard } from "@/components/motion";
 import { skillCategories } from "@/constants";
+
+const allSkills = skillCategories.flatMap((c) => c.skills);
 
 export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="py-12 md:py-24 bg-gradient-to-b from-card/30 to-background relative overflow-hidden"
+      aria-labelledby="skills-title"
+      className="section bg-gradient-to-b from-card/30 to-background"
     >
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center mb-12 md:mb-20">
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold font-heading mb-4 md:mb-6 bg-gradient-to-r from-white via-accent to-emerald-300 bg-clip-text text-transparent leading-tight">
-            Skills & Technologies
-          </h2>
-          <p className="text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl lg:max-w-3xl mx-auto px-2">
-            Mastering the full spectrum of modern development technologies and
-            methodologies
-          </p>
+      <div className="container mx-auto max-w-6xl px-5 md:px-8">
+        <Reveal>
+          <SectionHeading
+            id="skills-title"
+            eyebrow="Skills"
+            title={
+              <>
+                The stack I work in <Accent>every day</Accent>
+              </>
+            }
+          >
+            TypeScript across the stack, React/Next.js on the front end, Node.js
+            and GraphQL/REST behind it, and PostgreSQL, MongoDB, or Convex
+            underneath.
+          </SectionHeading>
+        </Reveal>
+
+        {/* Infinite marquee of the full stack — decorative duplicate of the list below. */}
+        <div
+          className="relative -mx-5 mb-12 overflow-hidden py-2 md:mx-0 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
+          aria-hidden="true"
+        >
+          <div className="marquee flex w-max gap-3">
+            {[...allSkills, ...allSkills].map((skill, i) => (
+              <span
+                key={i}
+                className="whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-sm text-foreground/70"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {skillCategories.map((category, index) => (
-            <Card
-              key={index}
-              className={`card-3d text-center p-6 md:p-8 bg-gradient-to-br ${category.color} border-accent/20 hover:border-accent/60 transition-all duration-700 hover:shadow-2xl hover:shadow-accent/15 group backdrop-blur-sm`}
-            >
-              <div className="text-accent mb-6 md:mb-8 flex justify-center transform group-hover:scale-125 transition-transform duration-500">
-                {category.icon}
-              </div>
-
-              <h3 className="text-xl md:text-2xl font-bold mb-4 md:mb-6 text-accent group-hover:text-white transition-colors duration-300">
-                {category.title}
-              </h3>
-
-              <div className="space-y-2 md:space-y-3">
-                {category.skills.map((skill, skillIndex) => (
-                  <Badge
-                    key={skillIndex}
-                    variant="outline"
-                    className="mr-1 md:mr-2 mb-1 md:mb-2 text-xs md:text-sm hover:bg-accent/20 hover:border-accent hover:scale-110 transition-all duration-300 cursor-pointer group-hover:animate-bounce px-2 py-1"
-                    style={{ animationDelay: `${skillIndex * 0.1}s` }}
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {skillCategories.map(({ title, icon: Icon, skills }, i) => (
+            <Reveal as="li" key={title} delay={(i % 3) * 80}>
+              <TiltCard maxTilt={4}>
+                <div className="surface-card h-full p-5 md:p-6">
+                  <div className="flex items-center gap-3">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-accent/25 to-emerald-900/30 text-emerald-300 ring-1 ring-accent/30">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="font-heading text-lg font-semibold text-foreground">
+                      {title}
+                    </h3>
+                  </div>
+                  <motion.ul
+                    className="mt-5 flex flex-wrap gap-2"
+                    aria-label={`${title} skills`}
+                    initial="hidden"
+                    whileInView="shown"
+                    viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                    variants={{
+                      shown: {
+                        transition: {
+                          staggerChildren: 0.04,
+                          delayChildren: 0.15,
+                        },
+                      },
+                    }}
                   >
-                    {skill}
-                  </Badge>
-                ))}
-              </div>
-            </Card>
+                    {skills.map((skill) => (
+                      <motion.li
+                        key={skill}
+                        variants={{
+                          hidden: { opacity: 0, scale: 0.85, y: 6 },
+                          shown: { opacity: 1, scale: 1, y: 0 },
+                        }}
+                        whileHover={{ y: -2 }}
+                        className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-foreground/85 transition-colors hover:border-accent/50 hover:text-emerald-200"
+                      >
+                        {skill}
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+                </div>
+              </TiltCard>
+            </Reveal>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

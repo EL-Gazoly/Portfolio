@@ -113,6 +113,10 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
@@ -145,274 +149,113 @@
   ::-webkit-scrollbar-thumb:hover {
     background: var(--accent-foreground);
   }
-}
 
-/* Added custom animations for more impressive 3D effects and interactions */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0px) rotate(0deg);
+  /* Anchor targets clear the fixed header. */
+  section[id] {
+    scroll-margin-top: 4.5rem;
   }
-  33% {
-    transform: translateY(-15px) rotate(1deg);
-  }
-  66% {
-    transform: translateY(-5px) rotate(-1deg);
+
+  ::selection {
+    background: color-mix(in oklch, var(--accent) 45%, transparent);
   }
 }
 
-@keyframes glow {
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3), 0 0 40px rgba(16, 185, 129, 0.1);
+/* ── Layout primitives ───────────────────────────────────────────── */
+@layer components {
+  .section {
+    @apply relative py-20 md:py-28;
   }
-  50% {
-    box-shadow: 0 0 30px rgba(16, 185, 129, 0.6), 0 0 60px rgba(16, 185, 129, 0.2);
-  }
-}
 
-@keyframes slideInUp {
-  from {
-    opacity: 0;
-    transform: translateY(50px) scale(0.95);
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.2em] text-emerald-400;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  .eyebrow::before {
+    content: "";
+    @apply h-px w-6 bg-emerald-400/70;
   }
-}
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(1);
+  .surface-card {
+    @apply rounded-2xl border border-white/10 bg-card/60 backdrop-blur-md;
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 40%);
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
   }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
 
-@keyframes matrix-rain {
-  0% {
-    transform: translateY(-100vh) rotateZ(0deg);
-    opacity: 0;
+  .surface-card:hover {
+    border-color: color-mix(in oklch, var(--accent) 45%, transparent);
+    box-shadow: 0 18px 40px -20px rgba(16, 185, 129, 0.35);
   }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(100vh) rotateZ(360deg);
-    opacity: 0;
+
+  @media (prefers-reduced-motion: no-preference) {
+    .surface-card:hover {
+      transform: translateY(-3px);
+    }
   }
 }
 
-@keyframes gradient-shift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-.animate-glow {
-  animation: glow 2.5s ease-in-out infinite;
-}
-
-.animate-slide-in-up {
-  animation: slideInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s ease-in-out infinite;
-}
-
-.animate-gradient {
-  background-size: 200% 200%;
-  animation: gradient-shift 3s ease infinite;
-}
-
-/* Enhanced 3D card hover effects with more dramatic transformations */
-.card-3d {
-  transform-style: preserve-3d;
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  position: relative;
-  perspective: 1000px;
-}
-
-.card-3d::before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: -2px;
-  right: -2px;
-  bottom: -2px;
-  background: linear-gradient(
-    45deg,
-    rgba(16, 185, 129, 0.3) 0%,
-    rgba(52, 211, 153, 0.2) 25%,
-    rgba(16, 185, 129, 0.3) 50%,
-    rgba(5, 150, 105, 0.2) 75%,
-    rgba(16, 185, 129, 0.3) 100%
-  );
-  background-size: 400% 400%;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  border-radius: inherit;
-  z-index: -1;
-  animation: gradient-shift 3s ease infinite;
-}
-
-.card-3d::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  border-radius: inherit;
-  z-index: -1;
-}
-
-.card-3d:hover {
-  transform: rotateX(12deg) rotateY(12deg) translateZ(30px) scale(1.05);
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 30px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.card-3d:hover::before,
-.card-3d:hover::after {
-  opacity: 1;
-}
-
-/* Holographic text effects */
-.text-hologram {
-  background: linear-gradient(45deg, #10b981, #34d399, #6ee7b7, #10b981);
-  background-size: 400% 400%;
+/* ── Motion ─────────────────────────────────────────────────────────── */
+/* ── Typography effects ─────────────────────────────────────────── */
+.text-gradient-hero {
+  background: linear-gradient(100deg, #ffffff 10%, #d1fae5 45%, #34d399 75%, #10b981 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradient-shift 2s ease infinite;
-  position: relative;
+  color: transparent;
 }
 
-.text-hologram::before {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 2px;
-  color: rgba(16, 185, 129, 0.3);
-  z-index: -1;
-  animation: neon-flicker 0.15s infinite linear;
+.text-gradient-accent {
+  background: linear-gradient(120deg, #a7f3d0, #10b981);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Enhanced button effects */
-.btn-holographic {
+/* Light sweep across primary buttons on hover. */
+.btn-shine {
   position: relative;
-  background: linear-gradient(45deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.1));
-  border: 1px solid rgba(16, 185, 129, 0.3);
   overflow: hidden;
-  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  isolation: isolate;
 }
-
-.btn-holographic::before {
+.btn-shine::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.4), rgba(52, 211, 153, 0.4), transparent);
-  transition: left 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-}
-
-.btn-holographic:hover::before {
-  left: 100%;
-}
-
-.btn-holographic:hover {
-  background: linear-gradient(45deg, rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.2));
-  border-color: rgba(16, 185, 129, 0.6);
-  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
-  transform: translateY(-2px);
-}
-
-/* Particle system effects */
-.particle-field {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.particle {
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  background: rgba(16, 185, 129, 0.6);
-  border-radius: 50%;
-  animation: matrix-rain 4s linear infinite;
-}
-
-/* Matrix-style background effects */
-.matrix-bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
+  inset: 0;
   z-index: -1;
-  opacity: 0.1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-shine:hover::after {
+  transform: translateX(120%);
 }
 
-.matrix-char {
-  position: absolute;
-  color: #10b981;
-  font-family: "Courier New", monospace;
-  font-size: 14px;
-  animation: matrix-rain 3s linear infinite;
-}
-
-/* Enhanced responsive design */
-@media (max-width: 768px) {
-  .card-3d:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(16, 185, 129, 0.2);
-  }
-
-  .animate-orbit {
-    animation-duration: 12s;
-  }
-
-  .animate-float {
-    animation-duration: 8s;
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
-
-/* Ultra-smooth transitions for all interactive elements */
-* {
-  transition-property: transform, opacity, box-shadow, background, border, color;
-  transition-duration: 0.3s;
-  transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
 }
 
-/* Enhanced focus states with holographic effects */
-.focus-holographic:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.5), 0 0 0 4px rgba(16, 185, 129, 0.2), 0 0 20px rgba(16, 185, 129, 0.3);
-  animation: neon-flicker 0.15s infinite linear;
+/* Faint engineering grid behind content sections. */
+.bg-grid {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

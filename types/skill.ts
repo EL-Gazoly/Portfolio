@@ -1,6 +1,7 @@
+import type { LucideIcon } from "lucide-react";
+
 export interface SkillCategory {
   title: string;
-  icon: React.ReactNode;
+  icon: LucideIcon;
   skills: string[];
-  color: string;
 }

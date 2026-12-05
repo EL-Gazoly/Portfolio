@@ -1,0 +1,81 @@
+"use client";
+
+import { Suspense } from "react";
+import { Canvas } from "@react-three/fiber";
+import { Environment, Stars } from "@react-three/drei";
+import type { RefObject } from "react";
+import { AnimatedSphere } from "./AnimatedSphere";
+import { CodeMatrix } from "./CodeMatrix";
+import { FloatingText } from "./FloatingText";
+import { ParticleField } from "./ParticleField";
+import { NetworkField } from "./NetworkField";
+import { OrbitRings } from "./OrbitRings";
+import { SceneRig } from "./SceneRig";
+
+/**
+ * The hero's WebGL scene. Loaded client-only (see HeroSection) so three.js
+ * stays out of the server render and the initial JS bundle.
+ *
+ * FloatingText (remote font) and Environment (remote HDR) suspend while they
+ * load. Each needs its own <Suspense> boundary: without one, the suspension
+ * reaches the Canvas root, the scene is torn down and remounted, and the WebGL
+ * context is lost — leaving a blank/white canvas over the hero.
+ */
+export default function HeroScene({
+  reducedMotion,
+  active,
+  eventSource,
+}: {
+  reducedMotion: boolean;
+  /** False while the hero is scrolled out of view: rendering pauses. */
+  active: boolean;
+  /** The hero section, so pointer parallax works over the text overlay too. */
+  eventSource: RefObject<HTMLElement | null>;
+}) {
+  return (
+    <Canvas
+      camera={{ position: [0, 0, 10], fov: 75 }}
+      dpr={[1, 1.75]}
+      // Reduced motion: one still frame. Offscreen: no frames at all.
+      frameloop={reducedMotion ? "demand" : active ? "always" : "never"}
+      eventSource={eventSource as RefObject<HTMLElement>}
+      eventPrefix="client"
+      aria-hidden="true"
+    >
+      <ambientLight intensity={0.2} />
+      <pointLight position={[10, 10, 10]} intensity={1.5} color="#10b981" />
+      <pointLight position={[-10, -10, -10]} intensity={0.8} color="#059669" />
+      <spotLight
+        position={[0, 10, 0]}
+        intensity={1}
+        angle={0.3}
+        penumbra={1}
+        color="#34d399"
+      />
+
+      <Stars
+        radius={400}
+        depth={80}
+        count={2000}
+        factor={8}
+        saturation={0}
+        fade
+        speed={0.5}
+      />
+      <SceneRig animate={!reducedMotion}>
+        <NetworkField />
+        <ParticleField />
+        <AnimatedSphere />
+        <OrbitRings />
+        <CodeMatrix />
+        <Suspense fallback={null}>
+          <FloatingText />
+        </Suspense>
+      </SceneRig>
+
+      <Suspense fallback={null}>
+        <Environment preset="night" />
+      </Suspense>
+    </Canvas>
+  );
+}

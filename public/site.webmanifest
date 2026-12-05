@@ -1,10 +1,10 @@
 {
-  "name": "Adham ElGazoly Portfolio",
+  "name": "Adham El-Gazoly — Full-Stack Developer",
   "short_name": "AE Portfolio",
-  "description": "Full Stack Developer Portfolio",
+  "description": "Portfolio of Adham El-Gazoly, full-stack developer (TypeScript, React/Next.js, Node.js)",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
+  "background_color": "#0a0a0a",
   "theme_color": "#10b981",
   "icons": [
     {

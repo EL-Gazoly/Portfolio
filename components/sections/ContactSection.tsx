@@ -1,182 +1,226 @@
 "use client";
 
-import { Card } from "@/components/ui/card";
+import { useRef } from "react";
+import dynamic from "next/dynamic";
+import { useInView } from "framer-motion";
+import { Download, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Mail, Github, Linkedin, Rocket } from "lucide-react";
+import { Label } from "@/components/ui/label";
+import { Accent, Reveal, SectionHeading } from "@/components/common";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useContactForm } from "@/hooks/useContactForm";
+import { profile } from "@/constants";
+
+const channels = [
+  {
+    icon: Mail,
+    label: "Email",
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+    external: false,
+  },
+  {
+    icon: Linkedin,
+    label: "LinkedIn",
+    value: "Adham El-Gazoly",
+    href: profile.linkedin,
+    external: true,
+  },
+  {
+    icon: Github,
+    label: "GitHub",
+    value: `@${profile.githubHandle}`,
+    href: profile.github,
+    external: true,
+  },
+];
+
+const ContactGlobe = dynamic(() => import("@/components/3d/ContactGlobe"), {
+  ssr: false,
+  loading: () => null,
+});
+
+const fieldClass =
+  "h-11 rounded-xl border-white/15 bg-background/60 focus-visible:border-accent focus-visible:ring-accent/40";
 
 export function ContactSection() {
   const { formData, updateField, submitForm, isSubmitting } = useContactForm();
+  const globeRef = useRef<HTMLDivElement>(null);
+  const globeInView = useInView(globeRef, { margin: "100px" });
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
       id="contact"
-      className="py-12 md:py-24 relative overflow-hidden bg-gradient-to-br from-background via-accent/5 to-emerald-500/5"
+      aria-labelledby="contact-title"
+      className="section relative overflow-hidden bg-gradient-to-br from-background via-accent/5 to-emerald-500/5"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-accent/10 via-transparent to-emerald-500/10"></div>
+      <div className="container relative mx-auto max-w-6xl px-5 md:px-8">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          <Reveal>
+            <SectionHeading
+              id="contact-title"
+              eyebrow="Contact"
+              title={
+                <>
+                  Hiring for a full-stack or <Accent>frontend</Accent> role?
+                </>
+              }
+              className="mb-6"
+            >
+              I&apos;m open to roles focused on performance and scalability.
+              Send a note with the role and team — email is the fastest way to
+              reach me.
+            </SectionHeading>
 
-      {/* Reduced decorative elements for mobile */}
-      <div className="absolute inset-0 opacity-10 md:opacity-20">
-        {[...Array(6)].map((_, i) => (
-          <div
-            key={i}
-            className={`absolute rounded-full border ${
-              i % 2 === 0
-                ? "border-accent animate-spin-slow"
-                : "border-emerald-400 animate-pulse"
-            }`}
-            style={{
-              width: `${40 + i * 15}px`,
-              height: `${40 + i * 15}px`,
-              left: `${15 + i * 10}%`,
-              top: `${15 + i * 10}%`,
-              animationDelay: `${i * 0.5}s`,
-              animationDuration: `${8 + i * 2}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="container mx-auto px-4 md:px-6 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-8 md:mb-16">
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-bold font-heading mb-4 md:mb-8 bg-gradient-to-r from-white via-accent to-emerald-300 bg-clip-text text-transparent leading-tight">
-              Let's Build Something Amazing
-            </h2>
-            <p className="text-base md:text-xl lg:text-2xl text-muted-foreground leading-relaxed max-w-2xl lg:max-w-3xl mx-auto px-2">
-              Ready to bring your ideas to life? Let's collaborate and create
-              innovative solutions that make a real impact.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-12 items-start">
-            {/* Contact Info Section */}
-            <div className="space-y-6 md:space-y-8 order-2 lg:order-1">
-              <div className="space-y-4 md:space-y-6">
-                <h3 className="text-2xl md:text-3xl font-bold text-accent mb-4 md:mb-6">
-                  Get In Touch
-                </h3>
-                <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                  I'm always excited to discuss new opportunities, innovative
-                  projects, or just chat about technology. Whether you're a
-                  startup looking to build your MVP or an enterprise seeking to
-                  modernize your systems, let's explore how we can work
-                  together.
-                </p>
-              </div>
-
-              <div className="space-y-3 md:space-y-4">
-                {[
-                  {
-                    icon: Mail,
-                    label: "Email",
-                    value: "elgazoly11@gmail.com",
-                    href: "mailto:elgazoly11@gmail.com",
-                  },
-                  {
-                    icon: Github,
-                    label: "GitHub",
-                    value: "@EL-Gazoly",
-                    href: "https://github.com/EL-Gazoly",
-                  },
-                  {
-                    icon: Linkedin,
-                    label: "LinkedIn",
-                    value: "Adham ElGazoly",
-                    href: "https://www.linkedin.com/in/adham-elgazoly-075385190/",
-                  },
-                ].map(({ icon: Icon, label, value, href }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 md:gap-4 p-3 md:p-4 rounded-lg bg-gradient-to-r from-accent/5 to-emerald-500/5 border border-accent/20 hover:border-accent/50 transition-all duration-300 hover:scale-105 group"
-                  >
-                    <div className="p-2 md:p-3 bg-accent/10 rounded-lg group-hover:bg-accent/20 transition-colors flex-shrink-0">
-                      <Icon className="h-4 w-4 md:h-6 md:w-6 text-accent" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-semibold text-accent text-sm md:text-base">
-                        {label}
-                      </div>
-                      <div className="text-muted-foreground text-xs md:text-sm truncate">
-                        {value}
-                      </div>
-                    </div>
-                  </a>
-                ))}
-              </div>
+            <div
+              ref={globeRef}
+              className="relative mx-auto my-2 aspect-square w-full max-w-[300px] md:max-w-[340px] lg:mx-0"
+            >
+              <div
+                className="absolute inset-[12%] rounded-full bg-accent/15 blur-3xl"
+                aria-hidden="true"
+              />
+              {globeInView || reducedMotion ? (
+                <ContactGlobe
+                  active={globeInView}
+                  reducedMotion={reducedMotion}
+                />
+              ) : null}
+              <p className="absolute bottom-1 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-background/70 px-3 py-1 font-mono text-xs text-muted-foreground backdrop-blur-md">
+                <MapPin className="h-3 w-3 text-accent" aria-hidden="true" />
+                Based in Cairo · working remotely
+              </p>
             </div>
+          </Reveal>
 
-            {/* Contact Form */}
-            <Card className="p-4 md:p-8 bg-gradient-to-br from-card/80 to-background/80 border-accent/30 hover:border-accent/60 transition-all duration-500 shadow-2xl backdrop-blur-sm order-1 lg:order-2">
-              <form className="space-y-4 md:space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-accent">
-                      Name
-                    </label>
-                    <Input
-                      placeholder="Your Name"
-                      className="border-accent/30 focus:border-accent transition-all duration-300 bg-background/50 backdrop-blur-sm h-10 md:h-12"
-                      value={formData.name}
-                      onChange={(e) => updateField("name", e.target.value)}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-accent">
-                      Email
-                    </label>
-                    <Input
-                      type="email"
-                      placeholder="your@email.com"
-                      className="border-accent/30 focus:border-accent transition-all duration-300 bg-background/50 backdrop-blur-sm h-10 md:h-12"
-                      value={formData.email}
-                      onChange={(e) => updateField("email", e.target.value)}
-                    />
-                  </div>
-                </div>
+          <Reveal delay={80} className="space-y-6">
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {channels.map(
+                ({ icon: Icon, label, value, href, external }, i) => (
+                  <li
+                    key={label}
+                    className={i === 0 ? "sm:col-span-2" : undefined}
+                  >
+                    <a
+                      href={href}
+                      {...(external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className="surface-card flex items-center gap-3 p-3.5 hover:border-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent/10 text-accent">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-sm text-muted-foreground">
+                          {label}
+                        </span>
+                        <span className="block truncate text-sm font-medium text-foreground">
+                          {value}
+                        </span>
+                      </span>
+                      {external && (
+                        <span className="sr-only">(opens in a new tab)</span>
+                      )}
+                    </a>
+                  </li>
+                ),
+              )}
+            </ul>
 
+            <form
+              onSubmit={submitForm}
+              noValidate
+              className="surface-card space-y-5 p-5 md:p-8"
+              aria-labelledby="contact-form-title"
+            >
+              <h3
+                id="contact-form-title"
+                className="font-heading text-xl font-semibold text-foreground"
+              >
+                Send a message
+              </h3>
+              <div className="grid gap-5 md:grid-cols-2">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-accent">
-                    Subject
-                  </label>
+                  <Label htmlFor="contact-name">Name</Label>
                   <Input
-                    placeholder="Project Discussion"
-                    className="border-accent/30 focus:border-accent transition-all duration-300 bg-background/50 backdrop-blur-sm h-10 md:h-12"
-                    value={formData.subject}
-                    onChange={(e) => updateField("subject", e.target.value)}
+                    id="contact-name"
+                    name="name"
+                    autoComplete="name"
+                    required
+                    className={fieldClass}
+                    value={formData.name}
+                    onChange={(e) => updateField("name", e.target.value)}
                   />
                 </div>
-
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-accent">
-                    Message
-                  </label>
-                  <Textarea
-                    placeholder="Tell me about your project, goals, and how I can help bring your vision to life..."
-                    rows={4}
-                    className="border-accent/30 focus:border-accent transition-all duration-300 bg-background/50 backdrop-blur-sm resize-none min-h-[100px] md:min-h-[120px]"
-                    value={formData.message}
-                    onChange={(e) => updateField("message", e.target.value)}
+                  <Label htmlFor="contact-email">Email</Label>
+                  <Input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    className={fieldClass}
+                    value={formData.email}
+                    onChange={(e) => updateField("email", e.target.value)}
                   />
                 </div>
-
-                <Button
-                  size="lg"
-                  className="w-full text-sm md:text-lg py-3 md:py-4 animate-glow bg-gradient-to-r from-accent via-emerald-500 to-green-400 hover:from-emerald-600 hover:via-accent hover:to-emerald-400 transition-all duration-500 transform hover:scale-105 shadow-2xl hover:shadow-accent/30"
-                  onClick={submitForm}
-                  disabled={isSubmitting}
-                >
-                  <Rocket className="mr-2 h-4 w-4 md:h-5 md:w-5" />
-                  {isSubmitting ? "Sending..." : "Launch Project Discussion"}
-                </Button>
-              </form>
-            </Card>
-          </div>
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="contact-subject">
+                  Subject{" "}
+                  <span className="font-normal text-muted-foreground">
+                    (optional)
+                  </span>
+                </Label>
+                <Input
+                  id="contact-subject"
+                  name="subject"
+                  placeholder="e.g. Senior Frontend Engineer at Acme"
+                  className={fieldClass}
+                  value={formData.subject}
+                  onChange={(e) => updateField("subject", e.target.value)}
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="contact-message">Message</Label>
+                <Textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  rows={5}
+                  placeholder="The role, the team, and anything I should know."
+                  className="min-h-[130px] resize-y rounded-xl border-white/15 bg-background/60 focus-visible:border-accent focus-visible:ring-accent/40"
+                  value={formData.message}
+                  onChange={(e) => updateField("message", e.target.value)}
+                />
+              </div>
+              <Button
+                type="submit"
+                size="lg"
+                disabled={isSubmitting}
+                className="btn-shine h-12 w-full bg-accent text-base font-semibold text-black shadow-[0_0_40px_-10px_rgba(16,185,129,0.7)] hover:bg-emerald-400"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+                {isSubmitting ? "Sending…" : "Send message"}
+              </Button>
+            </form>
+            <Button
+              asChild
+              variant="outline"
+              size="lg"
+              className="h-11 w-full border-white/15 bg-white/[0.03] hover:bg-accent/10 hover:border-accent sm:w-auto"
+            >
+              <a href={profile.resume} download>
+                <Download className="h-4 w-4" aria-hidden="true" />
+                Download CV (PDF)
+              </a>
+            </Button>
+          </Reveal>
         </div>
       </div>
     </section>

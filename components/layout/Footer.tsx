@@ -1,83 +1,54 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { profile } from "@/constants";
 import { scrollToTop } from "@/utils";
+
+const socials = [
+  { icon: Github, href: profile.github, label: "GitHub" },
+  { icon: Linkedin, href: profile.linkedin, label: "LinkedIn" },
+  { icon: Mail, href: `mailto:${profile.email}`, label: "Email" },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-gradient-to-r from-sidebar via-background to-sidebar py-16 border-t border-accent/30 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10">
-        {[...Array(6)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-32 h-32 border border-accent rounded-full animate-pulse"
-            style={{
-              left: `${i * 20}%`,
-              top: `${20 + (i % 2) * 40}%`,
-              animationDelay: `${i * 1.5}s`,
-              animationDuration: `${4 + i}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="mb-8 md:mb-0 text-center md:text-left">
-            <div className="text-3xl font-bold text-accent mb-2 animate-pulse-glow">
-              Adham ElGazoly
-            </div>
-            <p className="text-sidebar-foreground text-xl mb-2">
-              © 2025 All rights reserved
-            </p>
-            <p className="text-sidebar-foreground/70 text-lg">
-              Built with <span className="text-accent">Next.js</span>,{" "}
-              <span className="text-emerald-400">Three.js</span> & passion ✨
-            </p>
-          </div>
-
-          <div className="flex gap-6">
-            {[
-              {
-                icon: Github,
-                href: "https://github.com/EL-Gazoly",
-                label: "GitHub",
-              },
-              {
-                icon: Linkedin,
-                href: "https://www.linkedin.com/in/adham-elgazoly-075385190/",
-                label: "LinkedIn",
-              },
-              {
-                icon: Mail,
-                href: "mailto:elgazoly11@gmail.com",
-                label: "Email",
-              },
-            ].map(({ icon: Icon, href, label }) => (
-              <Button
-                key={label}
-                variant="outline"
-                size="icon"
-                className="hover:bg-accent/10 hover:border-accent transition-all duration-300 hover:scale-110 bg-transparent backdrop-blur-sm group"
-                asChild
-              >
-                <a href={href} target="_blank" rel="noopener noreferrer">
-                  <Icon className="h-5 w-5 group-hover:scale-110 transition-transform" />
-                </a>
-              </Button>
-            ))}
-          </div>
+    <footer className="border-t border-white/10 bg-card/40">
+      <div className="container mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-10 md:flex-row md:justify-between md:px-8">
+        <div className="text-center md:text-left">
+          <p className="font-heading text-lg font-semibold text-foreground">
+            {profile.name}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {profile.role} · {profile.location}
+          </p>
+          <p className="mt-1 text-sm text-muted-foreground">
+            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> ·
+            Built with Next.js and Three.js
+          </p>
         </div>
 
-        <div className="text-center mt-12 pt-8 border-t border-accent/20">
-          <Button
-            variant="outline"
+        <div className="flex items-center gap-2">
+          {socials.map(({ icon: Icon, href, label }) => (
+            <a
+              key={label}
+              href={href}
+              {...(href.startsWith("mailto:")
+                ? {}
+                : { target: "_blank", rel: "noopener noreferrer" })}
+              aria-label={label}
+              className="grid h-10 w-10 place-items-center rounded-md border border-white/10 text-foreground/80 transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Icon className="h-5 w-5" aria-hidden="true" />
+            </a>
+          ))}
+          <button
+            type="button"
             onClick={scrollToTop}
-            className="hover:bg-accent/10 hover:border-accent transition-all duration-300 hover:scale-110 bg-transparent"
+            className="ml-2 inline-flex h-10 items-center gap-1.5 rounded-md border border-white/10 px-3 text-sm text-foreground/80 transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            Back to Top ↑
-          </Button>
+            <ArrowUp className="h-4 w-4" aria-hidden="true" />
+            Top
+          </button>
         </div>
       </div>
     </footer>

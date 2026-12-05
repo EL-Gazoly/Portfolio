@@ -1,176 +1,152 @@
-import { Project } from "../types/project";
+import type { Project } from "../types";
 
+// Descriptions and outcomes come from the CV. Links are the ones already
+// published on the site / listed on the CV — don't add new ones without a source.
 export const projects: Project[] = [
+  // ── Professional work ────────────────────────────────────────────────
   {
-    title: "Turn Management Tools",
+    title: "Internal Operations Platform",
+    context: "Turn · 2025 – present",
     description:
-      "Built internal management tools for workflow automation, database migrations, and insightful dashboards to streamline Turn's operations.",
-    technologies: [
-      "Next.js",
-      "Convex",
-      "MongoDB",
-      "Metabase",
-      "Node.js",
-      "Automation",
+      "One place for the company to track nearly all of its work — reporting, ticketing, email, and asset management.",
+    highlights: [
+      "Ticketing with team chat, in-app + email notifications, @mentions, and drag-and-drop tasks",
+      "Reports that export to Excel and render as charts",
+      "Data stack migrated to Convex + MongoDB, with analytics in Metabase",
     ],
+    technologies: ["Next.js", "TypeScript", "Convex", "MongoDB", "Metabase"],
     image: "/projects/turnbrands_cover.png",
     featured: true,
-    hasCode: false,
-    hasDemo: true,
-    demoLink: "https://turnportal.me/",
+    links: [{ label: "Live", href: "https://turnportal.me/", kind: "live" }],
   },
   {
-    title: "Turn E-commerce Platforms",
+    title: "Website & Shopify Storefront",
+    context: "Turn · 2025 – present",
     description:
-      "Developed multiple high-performance Next.js e-commerce websites optimized for speed, SEO, and scalability, delivering outstanding user experiences.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "TailwindCSS",
-      "SEO",
-      "Performance",
+      "Redesigned the main website and shop in code, integrated with Shopify for order tracking.",
+    highlights: [
+      "30% faster page loads and a 20% SEO gain on the Next.js storefronts",
+      "Layouts reworked to match each event and product-line launch",
     ],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Shopify"],
     image: "/projects/turnbrands_cover.png",
     featured: true,
-    hasCode: false,
-    hasDemo: true,
-    demoLink: "https://turn.me/",
-  },
-  {
-    title: "RetroVision",
-    description:
-      "A new era for Turn products — designed and implemented an innovative product suite that reimagines workflows and elevates the entire customer experience.",
-    technologies: ["Next.js", "TypeScript", "Zustand", "Tailwind"],
-    image: "/projects/turnbrands_cover.png",
-    featured: true,
-    hasDemo: true,
-    demoLink: "https://retrovision.turn.me/",
-  },
-  {
-    title: "AI Chatbot Platform",
-    description:
-      "Built an AI chatbot to process files, generate charts, and deliver structured responses, enhancing data-driven decision making.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "AI",
-      "TailwindCSS",
-      "Data Visualization",
+    links: [
+      { label: "turn.me", href: "https://turn.me/", kind: "live" },
+      {
+        label: "RetroVision",
+        href: "https://retrovision.turn.me/",
+        kind: "live",
+      },
     ],
-    image: "/projects/corporatica_cover.png",
-    featured: false,
-    hasDemo: false,
   },
   {
-    title: "Image Processing Platform",
+    title: "Website Rebuild & AI Features",
+    context: "Corporatica · 2024 – 2025",
     description:
-      "Created a text-to-image site with styling and retouching features for seamless creative workflows.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "TailwindCSS",
-      "Image Processing",
-      "Generative AI",
+      "Rebuilt the company website and shipped two AI features: a document-parsing chatbot and text-to-image generation.",
+    highlights: [
+      "25% faster performance and a 15% higher conversion rate after the UI/UX rebuild",
+      "AI chatbot for document parsing and chart generation cut support workload by 35%",
     ],
-    image: "/projects/generate-image.png",
-    featured: false,
-  },
-  {
-    title: "Corporatica Website Revamp",
-    description:
-      "Redesigned and revamped the company website for improved performance, accessibility, and user experience.",
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "TailwindCSS",
-      "SEO",
-      "Performance Optimization",
-    ],
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Generative AI"],
     image: "/projects/corporatica.png",
-    featured: false,
-    hasCode: false,
-    hasDemo: true,
-    demoLink: "https://corporatica.com",
+    featured: true,
+    links: [
+      { label: "Live", href: "https://corporatica.com", kind: "live" },
+    ],
   },
   {
-    title: "VR Headset Management & Collaboration Suite",
+    title: "VR Classroom Suite",
+    context: "Bright Vision Tech · 2021 – 2024",
     description:
-      "At Bright Vision Technology, led desktop app releases managing VR headsets for education. Integrated Electron, React, Node.js, GraphQL, Prisma, Firebase, and AWS for features like streaming, recording, UMS, and reporting dashboards.",
+      "Desktop app for running VR classrooms, with live streaming, recording, and real-time collaboration.",
+    highlights: [
+      "Increased teacher efficiency by 30%",
+      "Adopted GraphQL + AWS to scale infrastructure by 40%",
+      "RBAC and real-time user control for enterprise-grade security",
+    ],
     technologies: [
       "Electron",
       "React",
       "Node.js",
       "GraphQL",
-      "Firebase",
-      "AWS",
       "PostgreSQL",
+      "Redis",
+      "AWS",
     ],
     image: "/projects/seven-teams.png",
     featured: true,
-    hasCode: true,
-    hasDemo: false,
-    codeLink: "https://github.com/EL-Gazoly/7-Teams-Fontend",
+    links: [
+      {
+        label: "Code",
+        href: "https://github.com/EL-Gazoly/7-Teams-Fontend",
+        kind: "code",
+      },
+    ],
   },
+
+  // ── Personal projects ────────────────────────────────────────────────
   {
     title: "Jennessy",
+    context: "Real-estate lead generation",
     description:
-      "A real estate platform for lead generation and outreach solutions with smooth navigation and optimized performance.",
-    technologies: ["Next.js", "TypeScript", "TailwindCSS", "Framer Motion"],
+      "Fast, responsive property discovery platform with motion-enhanced UX and SEO-optimized rendering.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     image: "/projects/jennessy.png",
     featured: false,
-    hasCode: true,
-    hasDemo: true,
-    codeLink: "https://github.com/EL-Gazoly/Jennessy-website",
-    demoLink: "https://jennessy.com",
+    links: [
+      // Live link hidden: https://jennessy.com was unreachable on 2026-12-06.
+      {
+        label: "Code",
+        href: "https://github.com/EL-Gazoly/Jennessy-website",
+        kind: "code",
+      },
+    ],
   },
   {
-    title: "Gotion (Notion Clone)",
+    title: "Gotion",
+    context: "Collaborative Notion-style editor",
     description:
-      "A Notion-like productivity app with Convex & Clerk authentication, real-time collaboration, publishing, and responsive design.",
-    technologies: ["Next.js", "TypeScript", "Convex", "Clerk", "TailwindCSS"],
+      "Real-time document editing with user roles and presence tracking for smooth multi-user sessions.",
+    technologies: ["Next.js", "TypeScript", "Convex"],
     image: "/projects/gotion.png",
     featured: false,
-    hasCode: true,
-    hasDemo: true,
-    codeLink: "https://github.com/EL-Gazoly/notion-clone",
-    demoLink: "https://gotion-five.vercel.app/",
+    links: [
+      // Live link hidden: https://gotion-five.vercel.app/ returned HTTP 500
+      // (MIDDLEWARE_INVOCATION_FAILED) on 2026-12-06. Restore once redeployed.
+      {
+        label: "Code",
+        href: "https://github.com/EL-Gazoly/notion-clone",
+        kind: "code",
+      },
+    ],
   },
   {
     title: "KIU (Keep It Up)",
+    context: "QR-enabled public profiles",
     description:
-      "Two applications (Website & Dashboard) built with Strapi, QR code scanning, Google Maps API, and profile categorization.",
-    technologies: [
-      "React",
-      "GraphQL",
-      "Google Maps API",
-      "Zustand",
-      "TailwindCSS",
-      "Strapi",
-      "PostgreSQL",
-    ],
+      "Digital profiles opened by QR code for quick access to contact and medical data, with location features and category roles.",
+    technologies: ["React", "GraphQL", "Strapi"],
     image: "/projects/kiu.png",
     featured: false,
-    hasCode: false,
-    hasDemo: false,
   },
   {
-    title: "MOO Social App",
+    title: "MOO",
+    context: "Anonymous social platform",
     description:
-      "A social media app focused on anonymous expression and private features.",
-    technologies: ["Next.js", "TailwindCSS", "Zustand", "NextAuth", "Firebase"],
+      "Privacy-centric posting and moderation with strong session control and a real-time feed.",
+    technologies: ["Next.js", "Firebase"],
     image: "/projects/moo.png",
     featured: false,
-    hasCode: false,
-    hasDemo: false,
   },
   {
     title: "File Fortress API",
+    context: "Secure storage backend",
     description:
-      "A secure cloud storage platform with social login, enhanced security, and data encryption.",
-    technologies: ["Node.js", "PostgreSQL", "Docker", "Authentication"],
+      "Encrypted file handling and social login, deployed in containerized environments.",
+    technologies: ["Node.js", "PostgreSQL", "Docker"],
     image: "/projects/file-fortress.png",
     featured: false,
-    hasCode: false,
-    hasDemo: false,
   },
 ];

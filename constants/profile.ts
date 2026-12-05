@@ -1,0 +1,22 @@
+// Single source for personal details and headline numbers.
+// Every figure here comes from the CV (public/Adham-ElGazoly-Resume.pdf).
+
+export const profile = {
+  name: "Adham El-Gazoly",
+  role: "Full-Stack Developer",
+  location: "Cairo, Egypt",
+  email: "elgazoly11@gmail.com",
+  github: "https://github.com/EL-Gazoly",
+  githubHandle: "EL-Gazoly",
+  linkedin: "https://www.linkedin.com/in/adham-elgazoly-075385190/",
+  resume: "/Adham-ElGazoly-Resume.pdf",
+  yearsExperience: "4+",
+  seeking: "Full-stack or frontend roles focused on performance and scalability",
+} as const;
+
+export const impactStats = [
+  { value: "4+", label: "years shipping production web apps" },
+  { value: "30%", label: "faster loads on Next.js storefronts" },
+  { value: "40%", label: "less time spent resolving bugs" },
+  { value: "20%", label: "SEO gain after storefront optimization" },
+] as const;

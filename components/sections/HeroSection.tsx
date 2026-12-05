@@ -1,200 +1,273 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Environment, Stars } from "@react-three/drei";
+import { useRef } from "react";
+import dynamic from "next/dynamic";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, ArrowDown, Download, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Code, Database, Zap, Rocket } from "lucide-react";
-import {
-  AnimatedSphere,
-  CodeMatrix,
-  FloatingText,
-  ParticleField,
-} from "@/components/3d";
-import * as THREE from "three";
+import { Counter, Magnetic, WordReveal } from "@/components/motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { impactStats, profile } from "@/constants";
+
+// three.js only runs in the browser: skip it on the server and keep it out of
+// the main bundle. The gradient background shows until it's ready.
+const HeroScene = dynamic(() => import("@/components/3d/HeroScene"), {
+  ssr: false,
+  loading: () => null,
+});
+
+/**
+ * Deterministic pseudo-random in [0, 1). The background dots must render
+ * identically on the server and in the browser — Math.random() here caused the
+ * hydration mismatch that made React re-hydrate the hero in a loop.
+ */
+function seeded(n: number) {
+  const x = Math.sin(n * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+const DOTS = Array.from({ length: 36 }, (_, i) => ({
+  size:
+    i % 3 === 0
+      ? "w-2 h-2 bg-accent/40"
+      : i % 3 === 1
+        ? "w-1 h-1 bg-emerald-400/30"
+        : "w-1.5 h-1.5 bg-green-300/20",
+  left: `${(seeded(i + 1) * 100).toFixed(2)}%`,
+  top: `${(seeded(i + 101) * 100).toFixed(2)}%`,
+  delay: `${(seeded(i + 201) * 5).toFixed(2)}s`,
+  duration: `${(3 + seeded(i + 301) * 4).toFixed(2)}s`,
+}));
+
+const ease = [0.16, 1, 0.3, 1] as const;
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 24, filter: "blur(8px)" },
+  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
+  transition: { duration: 0.9, ease, delay },
+});
 
 export function HeroSection() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsLoaded(true);
-    interface MousePosition {
-      x: number;
-      y: number;
-    }
-
-    const handleMouseMove = (e: MouseEvent): void => {
-      setMousePosition({
-        x: (e.clientX / window.innerWidth) * 2 - 1,
-        y: -(e.clientY / window.innerHeight) * 2 + 1,
-      });
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  const sectionRef = useRef<HTMLElement>(null);
+  const reducedMotion = useReducedMotion();
+  const inView = useInView(sectionRef, { margin: "0px 0px -5% 0px" });
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="min-h-screen flex items-center relative overflow-hidden bg-gradient-to-br from-background via-primary/5 to-accent/5"
+      aria-labelledby="hero-title"
+      className="relative flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-br from-background via-primary/5 to-accent/5 pt-28 pb-16"
     >
-      <div className="absolute inset-0 z-0">
-        <Canvas camera={{ position: [0, 0, 10], fov: 75 }}>
-          <ambientLight intensity={0.2} />
-          <pointLight position={[10, 10, 10]} intensity={1.5} color="#10b981" />
-          <pointLight
-            position={[-10, -10, -10]}
-            intensity={0.8}
-            color="#059669"
-          />
-          <spotLight
-            position={[0, 10, 0]}
-            intensity={1}
-            angle={0.3}
-            penumbra={1}
-            color="#34d399"
-          />
-
-          <Stars
-            radius={400}
-            depth={80}
-            count={2000}
-            factor={8}
-            saturation={0}
-            fade
-            speed={0.5}
-          />
-          <ParticleField />
-          <AnimatedSphere />
-          <CodeMatrix />
-          <FloatingText />
-
-          <Environment preset="night" />
-          <OrbitControls
-            enableZoom={false}
-            autoRotate
-            autoRotateSpeed={0.2}
-            enablePan={false}
-            maxPolarAngle={Math.PI / 2}
-            minPolarAngle={Math.PI / 2}
-          />
-        </Canvas>
+      {/* 3D scene — decorative. Pointer events come from the section (eventSource). */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0"
+        aria-hidden="true"
+      >
+        <HeroScene
+          reducedMotion={reducedMotion}
+          active={inView}
+          eventSource={sectionRef}
+        />
       </div>
 
-      <div className="absolute inset-0 z-5">
-        {[...Array(50)].map((_, i) => (
-          <div
+      <div
+        className="pointer-events-none absolute inset-0 z-[1]"
+        aria-hidden="true"
+      >
+        {DOTS.map((dot, i) => (
+          <span
             key={i}
-            className={`absolute rounded-full animate-pulse ${
-              i % 3 === 0
-                ? "w-2 h-2 bg-accent/40"
-                : i % 3 === 1
-                ? "w-1 h-1 bg-emerald-400/30"
-                : "w-1.5 h-1.5 bg-green-300/20"
-            }`}
+            className={`absolute rounded-full animate-pulse ${dot.size}`}
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${3 + Math.random() * 4}s`,
+              left: dot.left,
+              top: dot.top,
+              animationDelay: dot.delay,
+              animationDuration: dot.duration,
             }}
           />
         ))}
       </div>
 
-      <div className="container mx-auto px-4 md:px-6 z-10 relative">
+      {/* Scrim + glow: keep text readable over the moving scene. */}
+      <div
+        className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-background via-background/75 to-transparent md:via-background/45"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -left-40 top-1/3 z-[2] h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-[120px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-40 bg-gradient-to-b from-transparent to-background"
+        aria-hidden="true"
+      />
+
+      <motion.div
+        style={
+          reducedMotion ? undefined : { y: contentY, opacity: contentOpacity }
+        }
+        className="container relative z-10 mx-auto max-w-6xl px-5 md:px-8"
+      >
         <div className="max-w-5xl">
-          <div
-            className={`transition-all duration-1000 ${
-              isLoaded
-                ? "translate-y-0 opacity-100"
-                : "translate-y-10 opacity-0"
-            }`}
+          <motion.p
+            {...fadeUp(0)}
+            className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm"
           >
-            <h1 className="text-4xl md:text-7xl lg:text-9xl font-bold font-heading mb-6 md:mb-8 leading-tight">
-              <span className="bg-gradient-to-r from-white via-accent to-emerald-300 bg-clip-text text-transparent animate-gradient-x">
-                Adham
+            <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1.5 font-medium text-emerald-200 backdrop-blur-sm">
+              <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
-              <br />
-              <span className="text-accent drop-shadow-2xl animate-pulse-glow text-3xl md:text-6xl lg:text-8xl">
-                ElGazoly
-              </span>
-            </h1>
-          </div>
+              Open to full-stack &amp; frontend roles
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-muted-foreground">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              {profile.location} · Remote
+            </span>
+          </motion.p>
 
-          <div
-            className={`transition-all duration-1000 delay-300 ${
-              isLoaded
-                ? "translate-y-0 opacity-100"
-                : "translate-y-10 opacity-0"
-            }`}
+          <h1
+            id="hero-title"
+            className="font-heading font-extrabold tracking-[-0.045em] leading-[0.95]"
           >
-            <p className="text-lg md:text-2xl lg:text-4xl mb-4 md:mb-6 font-light bg-gradient-to-r from-white to-accent/80 bg-clip-text text-transparent">
-              Full Stack Developer
-            </p>
-            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-6 md:mb-8">
-              <div className="flex items-center gap-2 text-accent">
-                <Zap className="h-4 w-4 md:h-5 md:w-5 animate-pulse" />
-                <span className="text-sm md:text-lg">3+ Years Experience</span>
-              </div>
-              <div className="hidden sm:block w-2 h-2 bg-accent rounded-full animate-pulse"></div>
-              <div className="flex items-center gap-2 text-emerald-400">
-                <Rocket className="h-4 w-4 md:h-5 md:w-5" />
-                <span className="text-sm md:text-lg">
-                  30+ Projects Delivered
-                </span>
-              </div>
-            </div>
-          </div>
+            <WordReveal
+              text="Adham El-Gazoly"
+              delay={0.1}
+              stagger={0.09}
+              className="block text-[clamp(3rem,9vw,6.25rem)] text-gradient-hero"
+            />
+            <span className="sr-only">, {profile.role}</span>
+          </h1>
 
-          <div
-            className={`transition-all duration-1000 delay-500 ${
-              isLoaded
-                ? "translate-y-0 opacity-100"
-                : "translate-y-10 opacity-0"
-            }`}
+          <motion.p
+            {...fadeUp(0.35)}
+            className="mt-6 max-w-3xl font-heading text-[clamp(1.35rem,3vw,2.25rem)] font-medium leading-tight tracking-[-0.02em] text-foreground text-balance"
           >
-            <p className="text-base md:text-xl lg:text-2xl text-muted-foreground/90 mb-8 md:mb-10 max-w-2xl md:max-w-3xl leading-relaxed">
-              Crafting innovative digital experiences with cutting-edge
-              technologies. Specializing in scalable architectures and immersive
-              user interfaces that push the boundaries of what's possible.
-            </p>
-          </div>
+            Full-stack developer who ships{" "}
+            <em className="font-serif text-[1.15em] font-normal italic text-emerald-300">
+              fast, scalable
+            </em>{" "}
+            web apps — from database to pixel.
+          </motion.p>
 
-          <div
-            className={`flex flex-col sm:flex-row gap-4 md:gap-6 transition-all duration-1000 delay-700 ${
-              isLoaded
-                ? "translate-y-0 opacity-100"
-                : "translate-y-10 opacity-0"
-            }`}
+          <motion.p
+            {...fadeUp(0.45)}
+            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/75 leading-relaxed text-pretty"
           >
-            <a href="#projects" className="w-full sm:w-auto">
+            {profile.yearsExperience} years building real-time internal tools,
+            ticketing systems, and Next.js storefronts that load 30% faster — at
+            Turn, Corporatica, and Bright Vision Tech.
+          </motion.p>
+
+          <motion.p
+            {...fadeUp(0.5)}
+            className="mt-4 font-mono text-xs md:text-sm tracking-wide text-emerald-400/90"
+          >
+            <span className="sr-only">Core stack: </span>
+            TypeScript · React/Next.js · Node.js · PostgreSQL · MongoDB
+          </motion.p>
+
+          <motion.div
+            {...fadeUp(0.6)}
+            className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+          >
+            <Magnetic className="w-full sm:w-auto">
               <Button
+                asChild
                 size="lg"
-                className="w-full sm:w-auto text-sm md:text-lg px-6 md:px-8 py-3 md:py-4 animate-glow bg-gradient-to-r from-accent via-emerald-500 to-green-400 hover:from-emerald-600 hover:via-accent hover:to-emerald-400 transition-all duration-500 transform hover:scale-105 shadow-2xl hover:shadow-accent/30 border-0"
+                className="btn-shine group h-12 w-full px-7 text-base font-semibold bg-accent text-black shadow-[0_0_40px_-8px_rgba(16,185,129,0.7)] hover:bg-emerald-400 sm:w-auto"
               >
-                <Code className="mr-2 h-4 w-4 md:h-5 md:w-5" />
-                Explore My Work
+                <a href="#projects">
+                  See my work
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </a>
               </Button>
-            </a>
-            <a
-              href="/Adham-ElGazoly-Resume.pdf"
-              download
-              className="w-full sm:w-auto"
-            >
+            </Magnetic>
+            <Magnetic className="w-full sm:w-auto">
               <Button
+                asChild
+                size="lg"
                 variant="outline"
-                size="lg"
-                className="w-full sm:w-auto text-sm md:text-lg px-6 md:px-8 py-3 md:py-4 border-2 border-accent/50 hover:border-accent hover:bg-accent/10 transition-all duration-500 transform hover:scale-105 bg-transparent backdrop-blur-sm hover:shadow-xl hover:shadow-accent/20"
+                className="h-12 w-full px-7 text-base border-white/15 bg-white/[0.04] backdrop-blur-md hover:bg-white/10 hover:border-accent/60 sm:w-auto"
               >
-                <Database className="mr-2 h-4 w-4 md:h-5 md:w-5" />
-                Download CV
+                <a href={profile.resume} download>
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                  Download CV
+                  <span className="sr-only">(PDF)</span>
+                </a>
               </Button>
-            </a>
-          </div>
+            </Magnetic>
+            <Button
+              asChild
+              size="lg"
+              variant="ghost"
+              className="h-12 px-6 text-base text-foreground/85 hover:bg-white/5 hover:text-foreground"
+            >
+              <a href="#contact">
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Get in touch
+              </a>
+            </Button>
+          </motion.div>
         </div>
-      </div>
+
+        <motion.dl
+          initial="hidden"
+          animate="shown"
+          variants={{
+            shown: {
+              transition: { staggerChildren: 0.08, delayChildren: 0.75 },
+            },
+          }}
+          className="mt-14 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md md:grid-cols-4"
+        >
+          {impactStats.map((stat) => (
+            <motion.div
+              key={stat.label}
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                shown: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.7, ease },
+                },
+              }}
+              className="flex flex-col-reverse bg-background/75 px-5 py-5"
+            >
+              <dt className="mt-1.5 text-xs md:text-sm text-muted-foreground leading-snug">
+                {stat.label}
+              </dt>
+              <dd className="font-heading text-3xl md:text-4xl font-bold tracking-tight text-gradient-accent">
+                <Counter value={stat.value} />
+              </dd>
+            </motion.div>
+          ))}
+        </motion.dl>
+      </motion.div>
+
+      <motion.a
+        href="#about"
+        aria-label="Scroll to About"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.4, duration: 0.8 }}
+        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 rounded-full p-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:flex"
+      >
+        Scroll
+        <ArrowDown
+          className="h-4 w-4 motion-safe:animate-bounce"
+          aria-hidden="true"
+        />
+      </motion.a>
     </section>
   );
 }
