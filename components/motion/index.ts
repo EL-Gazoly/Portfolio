@@ -13,5 +13,6 @@ export {
   ScrollTilt,
   ParallaxShapes,
   PointerParallax,
+  type ShapeKind,
   ScrollSlide,
 } from "./Parallax";

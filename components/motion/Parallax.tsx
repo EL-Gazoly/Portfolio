@@ -340,7 +340,7 @@ function seeded(n: number) {
   return x - Math.floor(x);
 }
 
-type ShapeKind = "ring" | "plus" | "diamond" | "dot";
+export type ShapeKind = "ring" | "plus" | "diamond" | "dot";
 const KINDS: ShapeKind[] = ["ring", "plus", "diamond", "dot"];
 
 function Shape({
@@ -402,10 +402,13 @@ export function ParallaxShapes({
   seed = 1,
   count = 7,
   className,
+  kinds = KINDS,
 }: {
   seed?: number;
   count?: number;
   className?: string;
+  /** Shapes to pick from (the hero leaves out the diamond). */
+  kinds?: ShapeKind[];
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const progress = useViewportProgress(ref);
@@ -413,7 +416,7 @@ export function ParallaxShapes({
     const r = (k: number) => seeded(seed * 97 + i * 13 + k);
     // Keep to the outer gutters so shapes never sit under body text.
     const x = i % 2 ? 2 + r(1) * 9 : 89 + r(1) * 8;
-    const kind = KINDS[Math.floor(r(2) * KINDS.length)];
+    const kind = kinds[Math.floor(r(2) * kinds.length)];
     return {
       kind,
       left: `${x.toFixed(2)}%`,

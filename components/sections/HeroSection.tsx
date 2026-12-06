@@ -10,6 +10,7 @@ import {
   Magnetic,
   ParallaxShapes,
   PointerParallax,
+  type ShapeKind,
   WordReveal,
 } from "@/components/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
@@ -47,6 +48,9 @@ const DOTS = Array.from({ length: 36 }, (_, i) => ({
 
 // Entrance animations are CSS (see .enter-up in globals.css), so the hero is
 // painted and animating as soon as the HTML arrives, without waiting for JS.
+/** No square outlines in the hero: the 3D scene has its own fragments. */
+const HERO_SHAPES: ShapeKind[] = ["ring", "plus", "ring", "dot"];
+
 const delay = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
 /**
@@ -139,7 +143,7 @@ export function HeroSection() {
           ))}
         </PointerParallax>
         <PointerParallax depth={-18} className="absolute inset-0">
-          <ParallaxShapes seed={3} count={6} />
+          <ParallaxShapes seed={3} count={6} kinds={HERO_SHAPES} />
         </PointerParallax>
       </motion.div>
 
