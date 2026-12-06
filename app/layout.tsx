@@ -90,7 +90,7 @@ export const metadata: Metadata = {
     siteName: "Adham El-Gazoly",
     images: [
       {
-        url: "https://www.adhamelgazoly.com/cover.jpg",
+        url: "https://www.adhamelgazoly.com/og-cover.png",
         width: 1200,
         height: 630,
         alt: "Adham El-Gazoly — Full-Stack Developer portfolio",
@@ -103,7 +103,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["https://www.adhamelgazoly.com/cover.jpg"],
+    images: ["https://www.adhamelgazoly.com/og-cover.png"],
     creator: "@elgazoly_m",
   },
   robots: {
@@ -121,13 +121,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: "/icon/icon.svg", type: "image/svg+xml" },
       { url: AEFav16.src, sizes: "16x16", type: "image/png" },
       { url: AEFav32.src, sizes: "32x32", type: "image/png" },
     ],
     shortcut: AEFav.src,
     apple: [
       {
-        url: AEFav32.src,
+        url: "/icon/apple-touch-icon.png",
         sizes: "180x180",
         type: "image/png",
       },
@@ -183,11 +184,11 @@ export default function RootLayout({
         {/* Image – JPEG, absolute HTTPS */}
         <meta
           property="og:image"
-          content="https://www.adhamelgazoly.com/cover.jpg"
+          content="https://www.adhamelgazoly.com/og-cover.png"
         />
         <meta
           property="og:image:secure_url"
-          content="https://www.adhamelgazoly.com/cover.jpg"
+          content="https://www.adhamelgazoly.com/og-cover.png"
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
@@ -195,7 +196,7 @@ export default function RootLayout({
           property="og:image:alt"
           content="Adham El-Gazoly — Full-Stack Developer portfolio"
         />
-        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:type" content="image/png" />
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
@@ -203,7 +204,7 @@ export default function RootLayout({
         <meta name="twitter:description" content={SITE_DESCRIPTION} />
         <meta
           name="twitter:image"
-          content="https://www.adhamelgazoly.com/cover.jpg"
+          content="https://www.adhamelgazoly.com/og-cover.png"
         />
         <meta name="twitter:creator" content="@elgazoly_m" />
 
@@ -268,7 +269,7 @@ export default function RootLayout({
                 "Web performance",
                 "Real-time systems",
               ],
-              image: "https://www.adhamelgazoly.com/cover.jpg",
+              image: "https://www.adhamelgazoly.com/icon/android-chrome-512x512.png",
             }),
           }}
         />

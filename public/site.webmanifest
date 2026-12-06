@@ -1,6 +1,6 @@
 {
   "name": "Adham El-Gazoly — Full-Stack Developer",
-  "short_name": "AE Portfolio",
+  "short_name": "$ ae",
   "description": "Portfolio of Adham El-Gazoly, full-stack developer (TypeScript, React/Next.js, Node.js)",
   "start_url": "/",
   "display": "standalone",
@@ -8,19 +8,24 @@
   "theme_color": "#10b981",
   "icons": [
     {
-      "src": "https://www.adhamelgazoly.com/icon/favicon-16x16.png",
-      "sizes": "16x16",
+      "src": "/icon/android-chrome-192x192.png",
+      "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://www.adhamelgazoly.com/icon/favicon-32x32.png",
-      "sizes": "32x32",
+      "src": "/icon/android-chrome-512x512.png",
+      "sizes": "512x512",
       "type": "image/png"
     },
     {
-      "src": "https://www.adhamelgazoly.com/icon/apple-touch-icon.png",
+      "src": "/icon/apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png"
+    },
+    {
+      "src": "/icon/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
