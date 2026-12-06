@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ArrowDown, Download, Mail, MapPin } from "lucide-react";
+import { ArrowRight, ArrowDown, FileText, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Counter,
@@ -252,10 +252,14 @@ export function HeroSection() {
                 variant="outline"
                 className="h-12 w-full px-7 text-base border-white/15 bg-white/[0.04] backdrop-blur-md hover:bg-white/10 hover:border-accent/60 sm:w-auto"
               >
-                <a href={profile.resume} download>
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  Download CV
-                  <span className="sr-only">(PDF)</span>
+                <a
+                  href={profile.resume}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  View CV
+                  <span className="sr-only">(PDF, opens in a new tab)</span>
                 </a>
               </Button>
             </Magnetic>

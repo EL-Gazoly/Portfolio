@@ -9,9 +9,13 @@ export const profile = {
   github: "https://github.com/EL-Gazoly",
   githubHandle: "EL-Gazoly",
   linkedin: "https://www.linkedin.com/in/adham-elgazoly-075385190/",
-  resume: "/Adham-ElGazoly-Resume.pdf",
+  // Hosted on Google Drive so the CV can be updated without a redeploy.
+  resume:
+    "https://drive.google.com/file/d/1o3jWABUtAbPiCtCQQmoIOcRUrHrMMllY/view",
+  website: "https://www.adhamelgazoly.com",
   yearsExperience: "4+",
-  seeking: "Full-stack or frontend roles focused on performance and scalability",
+  seeking:
+    "Full-stack or frontend roles focused on performance and scalability",
 } as const;
 
 export const impactStats = [

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import dynamic from "next/dynamic";
 import { useInView } from "framer-motion";
-import { Download, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
+import { FileText, Github, Linkedin, Mail, MapPin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -231,9 +231,14 @@ export function ContactSection() {
               size="lg"
               className="h-11 w-full border-white/15 bg-white/[0.03] hover:bg-accent/10 hover:border-accent sm:w-auto"
             >
-              <a href={profile.resume} download>
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download CV (PDF)
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FileText className="h-4 w-4" aria-hidden="true" />
+                View CV (PDF)
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
             </Button>
           </Reveal>

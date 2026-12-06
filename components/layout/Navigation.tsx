@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { FileText, Menu, X } from "lucide-react";
 import { navItems, profile } from "@/constants";
 import { cn } from "@/lib/utils";
 
@@ -91,11 +91,13 @@ export function Navigation() {
           ))}
           <a
             href={profile.resume}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="ml-3 inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-medium text-emerald-200 transition-colors hover:bg-accent/10 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
+            <FileText className="h-4 w-4" aria-hidden="true" />
             Resume
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
 
@@ -148,12 +150,14 @@ export function Navigation() {
               <li className="pt-2">
                 <a
                   href={profile.resume}
-                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center justify-center gap-2 rounded-full bg-accent px-3 py-3 font-semibold text-black"
                 >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  Download CV
+                  <FileText className="h-4 w-4" aria-hidden="true" />
+                  View CV
+                  <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </li>
             </ul>
