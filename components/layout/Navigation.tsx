@@ -59,10 +59,19 @@ export function Navigation() {
       >
         <a
           href="#home"
-          className="rounded font-heading text-xl font-bold text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex items-center rounded font-mono text-xl font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Adham El-Gazoly — back to top"
         >
-          AE<span className="text-white">.</span>
+          <span aria-hidden="true" className="text-accent">
+            $
+          </span>
+          <span aria-hidden="true" className="ml-[0.6ch] text-white">
+            ae
+          </span>
+          <span
+            aria-hidden="true"
+            className="cursor-blink ml-[0.15ch] inline-block h-[1.05em] w-[0.55ch] bg-emerald-400"
+          />
         </a>
 
         <div className="relative isolate hidden items-center gap-1 md:flex">
