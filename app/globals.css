@@ -227,18 +227,6 @@
   transform: translateX(120%);
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee {
-  animation: marquee 45s linear infinite;
-}
-.marquee:hover {
-  animation-play-state: paused;
-}
-
 /* Faint engineering grid behind content sections. */
 .bg-grid {
   background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),

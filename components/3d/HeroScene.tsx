@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Environment, Stars } from "@react-three/drei";
 import type { RefObject } from "react";
-import { AnimatedSphere } from "./AnimatedSphere";
+import { EnergyCore } from "./EnergyCore";
 import { CodeMatrix } from "./CodeMatrix";
 import { FloatingText } from "./FloatingText";
 import { ParticleField } from "./ParticleField";
@@ -65,7 +65,7 @@ export default function HeroScene({
       <SceneRig animate={!reducedMotion}>
         <NetworkField />
         <ParticleField />
-        <AnimatedSphere />
+        <EnergyCore />
         <OrbitRings />
         <CodeMatrix />
         <Suspense fallback={null}>

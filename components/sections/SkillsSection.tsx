@@ -1,13 +1,40 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import dynamic from "next/dynamic";
+import { motion, useInView } from "framer-motion";
+import { MousePointer2 } from "lucide-react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { Accent, Reveal, SectionHeading } from "@/components/common";
 import { TiltCard } from "@/components/motion";
 import { skillCategories } from "@/constants";
 
-const allSkills = skillCategories.flatMap((c) => c.skills);
+const SkillSphere = dynamic(() => import("@/components/3d/SkillSphere"), {
+  ssr: false,
+  loading: () => null,
+});
+
+// One hue per category so the sphere doubles as a legend for the cards below.
+const CATEGORY_COLORS = [
+  "#34d399",
+  "#2dd4bf",
+  "#38bdf8",
+  "#a3e635",
+  "#fbbf24",
+  "#c084fc",
+];
+const sphereSkills = skillCategories.flatMap((c, i) =>
+  c.skills.map((text) => ({
+    text,
+    color: CATEGORY_COLORS[i % CATEGORY_COLORS.length],
+  })),
+);
 
 export function SkillsSection() {
+  const sphereRef = useRef<HTMLDivElement>(null);
+  const sphereInView = useInView(sphereRef, { margin: "150px" });
+  const reducedMotion = useReducedMotion();
+
   return (
     <section
       id="skills"
@@ -15,37 +42,49 @@ export function SkillsSection() {
       className="section bg-gradient-to-b from-card/30 to-background"
     >
       <div className="container mx-auto max-w-6xl px-5 md:px-8">
-        <Reveal>
-          <SectionHeading
-            id="skills-title"
-            eyebrow="Skills"
-            title={
-              <>
-                The stack I work in <Accent>every day</Accent>
-              </>
-            }
-          >
-            TypeScript across the stack, React/Next.js on the front end, Node.js
-            and GraphQL/REST behind it, and PostgreSQL, MongoDB, or Convex
-            underneath.
-          </SectionHeading>
-        </Reveal>
+        <div className="mb-10 grid items-center gap-6 lg:mb-14 lg:grid-cols-[1fr_1.05fr]">
+          <Reveal>
+            <SectionHeading
+              className="mb-0 md:mb-0"
+              id="skills-title"
+              eyebrow="Skills"
+              title={
+                <>
+                  The stack I work in <Accent>every day</Accent>
+                </>
+              }
+            >
+              TypeScript across the stack, React/Next.js on the front end,
+              Node.js and GraphQL/REST behind it, and PostgreSQL, MongoDB, or
+              Convex underneath.
+            </SectionHeading>
+          </Reveal>
 
-        {/* Infinite marquee of the full stack — decorative duplicate of the list below. */}
-        <div
-          className="relative -mx-5 mb-12 overflow-hidden py-2 md:mx-0 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]"
-          aria-hidden="true"
-        >
-          <div className="marquee flex w-max gap-3">
-            {[...allSkills, ...allSkills].map((skill, i) => (
-              <span
-                key={i}
-                className="whitespace-nowrap rounded-full border border-white/10 bg-white/[0.03] px-4 py-2 font-mono text-sm text-foreground/70"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
+          <Reveal delay={100}>
+            <div
+              ref={sphereRef}
+              className="relative mx-auto aspect-square w-full max-w-[460px]"
+            >
+              <div
+                className="pointer-events-none absolute inset-[18%] rounded-full bg-accent/15 blur-3xl"
+                aria-hidden="true"
+              />
+              {sphereInView || reducedMotion ? (
+                <SkillSphere
+                  skills={sphereSkills}
+                  active={sphereInView}
+                  reducedMotion={reducedMotion}
+                />
+              ) : null}
+              <p className="pointer-events-none absolute bottom-0 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-background/70 px-3 py-1 font-mono text-xs text-muted-foreground backdrop-blur-md">
+                <MousePointer2
+                  className="h-3 w-3 text-accent"
+                  aria-hidden="true"
+                />
+                Drag to spin · hover a skill
+              </p>
+            </div>
+          </Reveal>
         </div>
 
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
