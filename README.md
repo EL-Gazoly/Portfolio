@@ -5,9 +5,9 @@ A modern, production‑grade personal portfolio built with Next.js 15, React 19,
 ## Tech Stack
 
 - **Framework**: Next.js 15 (App Router), React 19
-- **Styling**: Tailwind CSS 4, tailwind-merge, clsx, Geist font
+- **Styling**: Tailwind CSS 4, tailwind-merge, clsx; Sora, DM Sans, Instrument Serif and JetBrains Mono via `next/font/google`
 - **UI**: Radix UI Primitives + custom components (buttons, dialogs, forms, etc.)
-- **3D & Visuals**: three.js, @react-three/fiber, @react-three/drei, animated particles/stars
+- **3D & Visuals**: three.js, @react-three/fiber, @react-three/drei, framer-motion
 - **Forms & Validation**: react-hook-form, zod (resolvers)
 - **Charts/Visualization**: recharts
 - **Notifications**: Novu
@@ -15,8 +15,8 @@ A modern, production‑grade personal portfolio built with Next.js 15, React 19,
 
 ## Features
 
-- **Polished sections**: Hero, About, Projects, Skills, and Contact
-- **3D hero scene** with animated objects, particle field, and starfield
+- **Polished sections**: Hero, About, Experience, Projects, Skills, Education, and Contact
+- **3D hero scene**: a shader energy core, orbit rings, a node network, particles and stars, with floating `</>` and coffee-cup fragments
 - **Dynamic imports with Suspense** per section for faster TTI
 - **SEO & Social sharing**: rich `metadata`, explicit OG/Twitter tags, JSON‑LD schema
 - **Responsive & accessible** components using Radix primitives
@@ -48,13 +48,13 @@ npm install
 Create a `.env.local` in the project root:
 
 ```bash
-# Novu
-NEXT_PUBLIC_NOVU_SECRET_KEY=your_novu_api_key
+# Novu (server-only: read by the contact API route, never sent to the browser)
+NOVU_SECRET_KEY=your_novu_api_key
 ```
 
 Notes:
 
-- Novu is used by the contact API workflow. Ensure the secret exists and that the configured workflow and subscriber IDs match your Novu project.
+- Novu is used by the contact API workflow. Do not prefix the key with `NEXT_PUBLIC_`: Next.js inlines those variables into the client bundle. Ensure the secret exists and that the configured workflow and subscriber IDs match your Novu project.
 
 ### Development
 
@@ -86,15 +86,17 @@ app/
   layout.tsx                # Root layout, SEO metadata, JSON-LD
   page.tsx                  # Home: dynamic sections + Suspense boundaries
 components/
-  3d/                       # three.js R3F scene: AnimatedSphere, ParticleField, CodeMatrix
+  3d/                       # three.js R3F scenes: HeroScene, EnergyCore, CodeMatrix, NetworkField, SkillSphere, ContactGlobe…
+  common/                   # Shared pieces (Reveal, SectionHeading)
   layout/                   # Navigation, Footer
-  sections/                 # Hero, About, Projects, Skills, Contact
+  motion/                   # Scroll/pointer motion helpers (Parallax, WordReveal, TiltCard…)
+  sections/                 # Hero, About, Experience, Projects, Skills, Education, Contact
   ui/                       # Reusable UI primitives (Radix-based)
-constants/                  # Projects, skills, and navigation config
+constants/                  # Profile, experience, projects, skills, education, navigation
 hooks/                      # UI/UX hooks (mouse/scroll/loading etc.)
 lib/
-  novu.ts                   # Novu client trigger
-  novu-server.ts            # Server helper (used by API route)
+  novu-server.ts            # Novu trigger, server-only (used by the API route)
+  utils.ts                  # cn() class-name helper
 public/                     # Static assets, cover images, icons, resume
 styles/                     # Global styles
 ```
@@ -103,15 +105,15 @@ styles/                     # Global styles
 
 - **Section streaming**: `app/page.tsx` lazy-loads each section with `next/dynamic` and wraps in `<Suspense>` for better interactivity.
 - **SEO**: `app/layout.tsx` exports `metadata` and injects explicit OG/Twitter tags and a `Person` JSON‑LD schema; canonical/manifest/icons included.
-- **3D Scene**: `HeroSection` composes R3F scene elements (lights, stars, animated mesh, HUD text) with camera controls and performance-friendly defaults.
-- **Contact API**: `app/api/contact/route.ts` validates payload and triggers Novu notification (`lib/novu-server.ts` / `lib/novu.ts`).
-- **Configuration‑as‑data**: `constants/projects.ts`, `constants/skills.tsx`, and `constants/navigation.ts` drive sections via JSON‑like definitions.
+- **3D Scene**: `HeroSection` loads `components/3d/HeroScene` client-only with `next/dynamic`. The scene pauses rendering when scrolled out of view, renders a single frame under reduced motion, and follows the pointer for parallax.
+- **Contact API**: `app/api/contact/route.ts` validates payload and triggers a Novu notification through `lib/novu-server.ts`.
+- **Configuration‑as‑data**: `constants/profile.ts`, `constants/projects.ts`, `constants/skills.ts`, `constants/experience.ts` and `constants/navigation.ts` drive sections via JSON‑like definitions.
 
 ## Customization
 
 - Update personal metadata in `app/layout.tsx` (title, description, social, JSON‑LD).
 - Replace images in `public/` (cover, icons, project thumbnails).
-- Edit `constants/projects.ts` and `constants/skills.tsx` to reflect your portfolio.
+- Edit the files in `constants/` to reflect your portfolio.
 - Tweak 3D scene behavior inside `components/sections/HeroSection.tsx` and `components/3d/*`.
 
 ## Deployment
@@ -124,7 +126,7 @@ npm run build
 # Push to GitHub and import the repo in Vercel
 ```
 
-Ensure `NEXT_PUBLIC_NOVU_SECRET_KEY` is configured in Vercel Project Settings → Environment Variables.
+Ensure `NOVU_SECRET_KEY` is configured in Vercel Project Settings → Environment Variables.
 
 ## Scripts
 
