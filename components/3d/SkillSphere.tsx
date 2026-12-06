@@ -6,29 +6,26 @@ import * as THREE from "three";
 
 export interface SkillLabel {
   text: string;
-  /** Hex colour per category. */
-  color: string;
 }
 
 const RADIUS = 2.5;
-const CHIP_HEIGHT = 0.36; // world units, chip body only (glow margin excluded)
+const CHIP_HEIGHT = 0.24; // world units, chip body only (glow margin excluded)
 
 // Chip geometry in CSS px; the canvas is drawn at TEX_SCALE× for crisp text.
 const TEX_SCALE = 3;
-const FONT_PX = 30;
-const CHIP_H = 52;
+const FONT_PX = 28;
+const CHIP_H = 50;
 const MARGIN = 16; // room for the glow so it isn't clipped
-const DOT_R = 5;
-const PAD_L = 36; // dot + gap
-const PAD_R = 20;
+const PAD_X = 22;
 /** Sprite height per chip height: the texture includes the glow margin. */
 const TEX_RATIO = (CHIP_H + MARGIN * 2) / CHIP_H;
 
 /**
- * Draws one skill chip: a frosted-glass pill with a category-coloured dot, or
- * (active) a solid pill in the category colour. Drawn once per skill.
+ * Draws one skill chip in the site's emerald accent: a translucent tinted pill
+ * with white text, or (active) a solid emerald pill with black text, like the
+ * primary buttons. Drawn once per skill.
  */
-function drawChip(text: string, color: string, font: string, active: boolean) {
+function drawChip(text: string, font: string, active: boolean) {
   const s = TEX_SCALE;
   const c = document.createElement("canvas");
   const ctx = c.getContext("2d")!;
@@ -37,7 +34,7 @@ function drawChip(text: string, color: string, font: string, active: boolean) {
   const textW = ctx.measureText(text).width;
   const capH = ctx.measureText("H").actualBoundingBoxAscent;
 
-  const chipW = textW + (PAD_L + PAD_R) * s;
+  const chipW = textW + PAD_X * 2 * s;
   const chipH = CHIP_H * s;
   const m = MARGIN * s;
   c.width = Math.ceil(chipW + m * 2);
@@ -45,60 +42,33 @@ function drawChip(text: string, color: string, font: string, active: boolean) {
 
   const x = m;
   const y = m;
-  const r = chipH / 2;
   const cy = y + chipH / 2;
 
   ctx.font = fontSpec;
   ctx.beginPath();
-  ctx.roundRect(x, y, chipW, chipH, r);
+  ctx.roundRect(x, y, chipW, chipH, chipH / 2);
 
   if (active) {
     ctx.save();
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 14 * s;
-    ctx.fillStyle = color;
+    ctx.shadowColor = "rgba(52, 211, 153, 0.9)";
+    ctx.shadowBlur = 16 * s;
+    ctx.fillStyle = "#34d399";
     ctx.fill();
     ctx.restore();
   } else {
-    // Frosted glass: a faint top-lit gradient over a dark base.
-    const g = ctx.createLinearGradient(0, y, 0, y + chipH);
-    g.addColorStop(0, "rgba(22, 48, 39, 0.94)");
-    g.addColorStop(1, "rgba(8, 20, 16, 0.94)");
-    ctx.fillStyle = g;
+    // Solid black pill with a thin emerald edge.
+    ctx.fillStyle = "#000000";
     ctx.fill();
     ctx.lineWidth = 1.5 * s;
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+    ctx.strokeStyle = "rgba(52, 211, 153, 0.6)";
     ctx.stroke();
-    // Thin highlight along the top edge.
-    ctx.save();
-    ctx.clip();
-    const hl = ctx.createLinearGradient(0, y, 0, y + chipH * 0.5);
-    hl.addColorStop(0, "rgba(255, 255, 255, 0.10)");
-    hl.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = hl;
-    ctx.fillRect(x, y, chipW, chipH * 0.5);
-    ctx.restore();
   }
-
-  // Category dot.
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(x + 20 * s, cy, DOT_R * s, 0, Math.PI * 2);
-  if (active) {
-    ctx.fillStyle = "rgba(4, 19, 13, 0.85)";
-  } else {
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 8 * s;
-    ctx.fillStyle = color;
-  }
-  ctx.fill();
-  ctx.restore();
 
   // Label, optically centred on the cap height.
-  ctx.fillStyle = active ? "#04130d" : "#f0fdf4";
-  ctx.textAlign = "left";
+  ctx.fillStyle = active ? "#000000" : "#ffffff";
+  ctx.textAlign = "center";
   ctx.textBaseline = "alphabetic";
-  ctx.fillText(text, x + PAD_L * s, cy + capH / 2);
+  ctx.fillText(text, x + chipW / 2, cy + capH / 2);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -129,8 +99,8 @@ function Labels({
       const y = 1 - (i / (n - 1)) * 2;
       const r = Math.sqrt(1 - y * y);
       const t = golden * i;
-      const idle = drawChip(s.text, s.color, font, false);
-      const lit = drawChip(s.text, s.color, font, true);
+      const idle = drawChip(s.text, font, false);
+      const lit = drawChip(s.text, font, true);
       return {
         ...s,
         tex: idle.tex,
@@ -190,8 +160,7 @@ function Labels({
         10,
         delta,
       );
-      const k =
-        (isHover ? 1.35 : 0.68 + depth * 0.38) * CHIP_HEIGHT * TEX_RATIO;
+      const k = (isHover ? 1.3 : 0.72 + depth * 0.32) * CHIP_HEIGHT * TEX_RATIO;
       const cur = sp.scale.y;
       const next = THREE.MathUtils.damp(cur, k, 10, delta);
       sp.scale.set(next * items[i].aspect, next, 1);

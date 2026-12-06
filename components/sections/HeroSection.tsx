@@ -1,11 +1,17 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import { ArrowRight, ArrowDown, Download, Mail, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Counter, Magnetic, WordReveal } from "@/components/motion";
+import {
+  Counter,
+  Magnetic,
+  ParallaxShapes,
+  PointerParallax,
+  WordReveal,
+} from "@/components/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { impactStats, profile } from "@/constants";
 
@@ -39,23 +45,57 @@ const DOTS = Array.from({ length: 36 }, (_, i) => ({
   duration: `${(3 + seeded(i + 301) * 4).toFixed(2)}s`,
 }));
 
-const ease = [0.16, 1, 0.3, 1] as const;
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 24, filter: "blur(8px)" },
-  animate: { opacity: 1, y: 0, filter: "blur(0px)" },
-  transition: { duration: 0.9, ease, delay },
-});
+// Entrance animations are CSS (see .enter-up in globals.css), so the hero is
+// painted and animating as soon as the HTML arrives, without waiting for JS.
+const delay = (seconds: number) => ({ animationDelay: `${seconds}s` });
+
+/**
+ * True once the page has finished loading and the browser is idle. The WebGL
+ * scene (three.js, ~250 KB) waits for this so it never competes with the
+ * first paint, the headline animation, or hydration for network and CPU.
+ */
+function useIdleAfterLoad() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let idle: number | undefined;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      // Let the entrance animation play out before the scene starts.
+      timer = setTimeout(() => {
+        if ("requestIdleCallback" in window) {
+          idle = window.requestIdleCallback(() => setReady(true), {
+            timeout: 2000,
+          });
+        } else setReady(true);
+      }, 900);
+    };
+    if (document.readyState === "complete") schedule();
+    else window.addEventListener("load", schedule, { once: true });
+    return () => {
+      window.removeEventListener("load", schedule);
+      if (timer) clearTimeout(timer);
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+    };
+  }, []);
+  return ready;
+}
 
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const inView = useInView(sectionRef, { margin: "0px 0px -5% 0px" });
+  const sceneReady = useIdleAfterLoad();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  // Depth layers: the scene lags behind, the dots rush ahead, the glow sinks.
+  const sceneY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const dotsY = useTransform(scrollYProgress, [0, 1], ["0%", "-45%"]);
+  const glowY = useTransform(scrollYProgress, [0, 1], ["0%", "70%"]);
+  const depth = (y: typeof sceneY) => (reducedMotion ? undefined : { y });
 
   return (
     <section
@@ -65,44 +105,59 @@ export function HeroSection() {
       className="relative flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-br from-background via-primary/5 to-accent/5 pt-28 pb-16"
     >
       {/* 3D scene — decorative. Pointer events come from the section (eventSource). */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
+      <motion.div
+        style={depth(sceneY)}
+        className={`pointer-events-none absolute inset-0 z-0 transition-opacity duration-[1400ms] ${sceneReady ? "opacity-100" : "opacity-0"}`}
         aria-hidden="true"
       >
-        <HeroScene
-          reducedMotion={reducedMotion}
-          active={inView}
-          eventSource={sectionRef}
-        />
-      </div>
+        {sceneReady && (
+          <HeroScene
+            reducedMotion={reducedMotion}
+            active={inView}
+            eventSource={sectionRef}
+          />
+        )}
+      </motion.div>
 
-      <div
+      <motion.div
+        style={depth(dotsY)}
         className="pointer-events-none absolute inset-0 z-[1]"
         aria-hidden="true"
       >
-        {DOTS.map((dot, i) => (
-          <span
-            key={i}
-            className={`absolute rounded-full animate-pulse ${dot.size}`}
-            style={{
-              left: dot.left,
-              top: dot.top,
-              animationDelay: dot.delay,
-              animationDuration: dot.duration,
-            }}
-          />
-        ))}
-      </div>
+        <PointerParallax depth={28} className="absolute inset-0">
+          {DOTS.map((dot, i) => (
+            <span
+              key={i}
+              className={`absolute rounded-full animate-pulse ${dot.size}`}
+              style={{
+                left: dot.left,
+                top: dot.top,
+                animationDelay: dot.delay,
+                animationDuration: dot.duration,
+              }}
+            />
+          ))}
+        </PointerParallax>
+        <PointerParallax depth={-18} className="absolute inset-0">
+          <ParallaxShapes seed={3} count={6} />
+        </PointerParallax>
+      </motion.div>
 
       {/* Scrim + glow: keep text readable over the moving scene. */}
       <div
         className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-background via-background/75 to-transparent md:via-background/45"
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute -left-40 top-1/3 z-[2] h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-[120px]"
-        aria-hidden="true"
-      />
+      <PointerParallax
+        depth={60}
+        className="pointer-events-none absolute inset-0 z-[2]"
+      >
+        <motion.div
+          style={depth(glowY)}
+          className="absolute -left-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-accent/10 blur-[120px]"
+          aria-hidden="true"
+        />
+      </PointerParallax>
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-40 bg-gradient-to-b from-transparent to-background"
         aria-hidden="true"
@@ -115,10 +170,8 @@ export function HeroSection() {
         className="container relative z-10 mx-auto max-w-6xl px-5 md:px-8"
       >
         <div className="max-w-5xl">
-          <motion.p
-            {...fadeUp(0)}
-            className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm"
-          >
+          {/* Shown without an entrance so there is content on the first frame. */}
+          <p className="mb-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-1.5 font-medium text-emerald-200 backdrop-blur-sm">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping" />
@@ -130,7 +183,7 @@ export function HeroSection() {
               <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
               {profile.location} · Remote
             </span>
-          </motion.p>
+          </p>
 
           <h1
             id="hero-title"
@@ -145,37 +198,37 @@ export function HeroSection() {
             <span className="sr-only">, {profile.role}</span>
           </h1>
 
-          <motion.p
-            {...fadeUp(0.35)}
-            className="mt-6 max-w-3xl font-heading text-[clamp(1.35rem,3vw,2.25rem)] font-medium leading-tight tracking-[-0.02em] text-foreground text-balance"
+          <p
+            style={delay(0.35)}
+            className="enter-up mt-6 max-w-3xl font-heading text-[clamp(1.35rem,3vw,2.25rem)] font-medium leading-tight tracking-[-0.02em] text-foreground text-balance"
           >
             Full-stack developer who ships{" "}
             <em className="font-serif text-[1.15em] font-normal italic text-emerald-300">
               fast, scalable
             </em>{" "}
             web apps — from database to pixel.
-          </motion.p>
+          </p>
 
-          <motion.p
-            {...fadeUp(0.45)}
-            className="mt-5 max-w-2xl text-base md:text-lg text-foreground/75 leading-relaxed text-pretty"
+          <p
+            style={delay(0.45)}
+            className="enter-up mt-5 max-w-2xl text-base md:text-lg text-foreground/75 leading-relaxed text-pretty"
           >
             {profile.yearsExperience} years building real-time internal tools,
             ticketing systems, and Next.js storefronts that load 30% faster — at
             Turn, Corporatica, and Bright Vision Tech.
-          </motion.p>
+          </p>
 
-          <motion.p
-            {...fadeUp(0.5)}
-            className="mt-4 font-mono text-xs md:text-sm tracking-wide text-emerald-400/90"
+          <p
+            style={delay(0.5)}
+            className="enter-up mt-4 font-mono text-xs md:text-sm tracking-wide text-emerald-400/90"
           >
             <span className="sr-only">Core stack: </span>
             TypeScript · React/Next.js · Node.js · PostgreSQL · MongoDB
-          </motion.p>
+          </p>
 
-          <motion.div
-            {...fadeUp(0.6)}
-            className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
+          <div
+            style={delay(0.6)}
+            className="enter-up mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
           >
             <Magnetic className="w-full sm:w-auto">
               <Button
@@ -217,31 +270,15 @@ export function HeroSection() {
                 Get in touch
               </a>
             </Button>
-          </motion.div>
+          </div>
         </div>
 
-        <motion.dl
-          initial="hidden"
-          animate="shown"
-          variants={{
-            shown: {
-              transition: { staggerChildren: 0.08, delayChildren: 0.75 },
-            },
-          }}
-          className="mt-14 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md md:grid-cols-4"
-        >
-          {impactStats.map((stat) => (
-            <motion.div
+        <dl className="mt-14 grid max-w-4xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md md:grid-cols-4">
+          {impactStats.map((stat, i) => (
+            <div
               key={stat.label}
-              variants={{
-                hidden: { opacity: 0, y: 16 },
-                shown: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.7, ease },
-                },
-              }}
-              className="flex flex-col-reverse bg-background/75 px-5 py-5"
+              style={delay(0.75 + i * 0.08)}
+              className="enter-up flex flex-col-reverse bg-background/75 px-5 py-5"
             >
               <dt className="mt-1.5 text-xs md:text-sm text-muted-foreground leading-snug">
                 {stat.label}
@@ -249,25 +286,23 @@ export function HeroSection() {
               <dd className="font-heading text-3xl md:text-4xl font-bold tracking-tight text-gradient-accent">
                 <Counter value={stat.value} />
               </dd>
-            </motion.div>
+            </div>
           ))}
-        </motion.dl>
+        </dl>
       </motion.div>
 
-      <motion.a
+      <a
         href="#about"
         aria-label="Scroll to About"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.8 }}
-        className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 rounded-full p-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:flex"
+        style={delay(1.4)}
+        className="fade-in absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 rounded-full p-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:flex"
       >
         Scroll
         <ArrowDown
           className="h-4 w-4 motion-safe:animate-bounce"
           aria-hidden="true"
         />
-      </motion.a>
+      </a>
     </section>
   );
 }

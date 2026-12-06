@@ -208,6 +208,47 @@
   color: transparent;
 }
 
+/* First-paint entrances. CSS, not Framer, so above-the-fold content shows
+   and animates as soon as the HTML arrives instead of after hydration.
+   Opacity and transform only: no blur, which is costly on large text.
+   Fill mode is `backwards`, not `both`: once finished, the animation lets go
+   of the element. Holding the end state keeps each word on its own layer,
+   which breaks the gradient (background-clip: text) on the hero name. */
+@keyframes enter-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+/* Slide only, no fade: the nav is readable from the very first frame. */
+@keyframes enter-down {
+  from { transform: translateY(-20px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes word-up {
+  from { transform: translateY(110%); }
+  to { transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.enter-up { animation: enter-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.enter-down { animation: enter-down 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.05s backwards; }
+.word-up { animation: word-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+.fade-in { animation: fade-in 0.8s ease backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .enter-up, .enter-down, .word-up, .fade-in { animation: none; }
+}
+
+/* Hollow display type: faint for backdrop words, brighter for the marquee. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.11);
+}
+.text-outline-strong {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(52, 211, 153, 0.55);
+}
+
 /* Light sweep across primary buttons on hover. */
 .btn-shine {
   position: relative;

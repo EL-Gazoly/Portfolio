@@ -45,12 +45,9 @@ export function Navigation() {
   }, [menuOpen]);
 
   return (
-    <motion.header
-      initial={{ y: -24, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+    <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
+        "enter-down fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,box-shadow] duration-300",
         isScrolled || menuOpen
           ? "bg-background/85 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/30"
           : "bg-transparent border-b border-transparent",
@@ -163,6 +160,6 @@ export function Navigation() {
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 }

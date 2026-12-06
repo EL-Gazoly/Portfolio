@@ -1,6 +1,11 @@
 import type React from "react";
 import type { Metadata, Viewport } from "next";
-import { Sora, DM_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import {
+  Sora,
+  DM_Sans,
+  Instrument_Serif,
+  JetBrains_Mono,
+} from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import AEFav from "@/public/icon/favicon.ico";
@@ -44,8 +49,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: SITE_TITLE,
-  description:
-    SITE_DESCRIPTION,
+  description: SITE_DESCRIPTION,
   keywords: [
     "Adham El-Gazoly",
     "Adham ElGazoly",
@@ -81,8 +85,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: SITE_TITLE,
-    description:
-      SITE_DESCRIPTION,
+    description: SITE_DESCRIPTION,
     url: "https://www.adhamelgazoly.com/",
     siteName: "Adham El-Gazoly",
     images: [
@@ -99,8 +102,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
-    description:
-      SITE_DESCRIPTION,
+    description: SITE_DESCRIPTION,
     images: ["https://www.adhamelgazoly.com/cover.jpg"],
     creator: "@elgazoly_m",
   },
@@ -164,14 +166,6 @@ export default function RootLayout({
       style={{ overflowX: "hidden" }}
     >
       <head>
-        {/* Preconnect to external domains for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-
         {/* Favicon fallback */}
         <link rel="icon" type="image/x-icon" href="/icon/favicon.ico" />
 
@@ -179,14 +173,8 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
 
         {/* --- Explicit OG/Twitter tags for WhatsApp --- */}
-        <meta
-          property="og:title"
-          content={SITE_TITLE}
-        />
-        <meta
-          property="og:description"
-          content={SITE_DESCRIPTION}
-        />
+        <meta property="og:title" content={SITE_TITLE} />
+        <meta property="og:description" content={SITE_DESCRIPTION} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.adhamelgazoly.com/" />
         <meta property="og:site_name" content="Adham El-Gazoly" />
@@ -211,14 +199,8 @@ export default function RootLayout({
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-          name="twitter:title"
-          content={SITE_TITLE}
-        />
-        <meta
-          name="twitter:description"
-          content={SITE_DESCRIPTION}
-        />
+        <meta name="twitter:title" content={SITE_TITLE} />
+        <meta name="twitter:description" content={SITE_DESCRIPTION} />
         <meta
           name="twitter:image"
           content="https://www.adhamelgazoly.com/cover.jpg"

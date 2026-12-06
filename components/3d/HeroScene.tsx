@@ -2,7 +2,7 @@
 
 import { Suspense } from "react";
 import { Canvas } from "@react-three/fiber";
-import { Environment, Stars } from "@react-three/drei";
+import { Environment, Lightformer, Stars } from "@react-three/drei";
 import type { RefObject } from "react";
 import { EnergyCore } from "./EnergyCore";
 import { CodeMatrix } from "./CodeMatrix";
@@ -16,10 +16,10 @@ import { SceneRig } from "./SceneRig";
  * The hero's WebGL scene. Loaded client-only (see HeroSection) so three.js
  * stays out of the server render and the initial JS bundle.
  *
- * FloatingText (remote font) and Environment (remote HDR) suspend while they
- * load. Each needs its own <Suspense> boundary: without one, the suspension
- * reaches the Canvas root, the scene is torn down and remounted, and the WebGL
- * context is lost — leaving a blank/white canvas over the hero.
+ * FloatingText suspends while its (self-hosted) font loads. It needs its own
+ * <Suspense> boundary: without one, the suspension reaches the Canvas root,
+ * the scene is torn down and remounted, and the WebGL context is lost —
+ * leaving a blank/white canvas over the hero.
  */
 export default function HeroScene({
   reducedMotion,
@@ -73,9 +73,32 @@ export default function HeroScene({
         </Suspense>
       </SceneRig>
 
-      <Suspense fallback={null}>
-        <Environment preset="night" />
-      </Suspense>
+      {/* Reflections for the metallic text, built in code: the old "night"
+          preset downloaded an HDR file from a third-party CDN on every load. */}
+      <Environment resolution={64} frames={1}>
+        <Lightformer
+          form="rect"
+          intensity={1.2}
+          color="#34d399"
+          position={[0, 4, -6]}
+          scale={[10, 3, 1]}
+        />
+        <Lightformer
+          form="rect"
+          intensity={0.5}
+          color="#d1fae5"
+          position={[-6, 0, 2]}
+          rotation={[0, Math.PI / 2, 0]}
+          scale={[6, 2, 1]}
+        />
+        <Lightformer
+          form="ring"
+          intensity={0.4}
+          color="#10b981"
+          position={[5, -2, 4]}
+          scale={3}
+        />
+      </Environment>
     </Canvas>
   );
 }

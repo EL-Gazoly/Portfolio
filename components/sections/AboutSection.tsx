@@ -2,7 +2,13 @@
 
 import { Gauge, Workflow, Radio, Users } from "lucide-react";
 import { Accent, Reveal, SectionHeading } from "@/components/common";
-import { TiltCard } from "@/components/motion";
+import {
+  Parallax,
+  ParallaxGlow,
+  ParallaxShapes,
+  ScrollTilt,
+  TiltCard,
+} from "@/components/motion";
 
 const strengths = [
   {
@@ -38,6 +44,8 @@ export function AboutSection() {
         className="bg-grid pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
+      <ParallaxGlow className="-right-40 top-[10%] h-[30rem] w-[30rem]" />
+      <ParallaxShapes seed={1} className="hidden md:block" />
       <div className="container relative mx-auto max-w-6xl px-5 md:px-8">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal>
@@ -86,22 +94,27 @@ export function AboutSection() {
           >
             {strengths.map(({ icon: Icon, title, body }, i) => (
               <Reveal as="li" key={title} delay={i * 90}>
-                <TiltCard>
-                  <div className="surface-card h-full p-5 md:p-6">
-                    <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-accent/25 to-emerald-900/30 ring-1 ring-accent/30">
-                      <Icon
-                        className="h-5 w-5 text-emerald-300"
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <h3 className="mt-5 font-heading text-lg font-semibold tracking-tight text-foreground">
-                      {title}
-                    </h3>
-                    <p className="mt-2 text-sm md:text-[0.95rem] text-muted-foreground leading-relaxed">
-                      {body}
-                    </p>
-                  </div>
-                </TiltCard>
+                {/* Staggered columns: the right one drifts at its own depth. */}
+                <Parallax offset={i % 2 ? 50 : 0} minWidth={640}>
+                  <ScrollTilt angle={22}>
+                    <TiltCard>
+                      <div className="surface-card h-full p-5 md:p-6">
+                        <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-accent/25 to-emerald-900/30 ring-1 ring-accent/30">
+                          <Icon
+                            className="h-5 w-5 text-emerald-300"
+                            aria-hidden="true"
+                          />
+                        </span>
+                        <h3 className="mt-5 font-heading text-lg font-semibold tracking-tight text-foreground">
+                          {title}
+                        </h3>
+                        <p className="mt-2 text-sm md:text-[0.95rem] text-muted-foreground leading-relaxed">
+                          {body}
+                        </p>
+                      </div>
+                    </TiltCard>
+                  </ScrollTilt>
+                </Parallax>
               </Reveal>
             ))}
           </ul>

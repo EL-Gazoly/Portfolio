@@ -20,7 +20,7 @@ export function FloatingText() {
       <Float speed={1.5} rotationIntensity={0.5} floatIntensity={1}>
         <Text3D
           ref={textRef}
-          font="https://threejs.org/examples/fonts/helvetiker_regular.typeface.json"
+          font="/fonts/helvetiker_regular.typeface.json"
           size={0.8}
           height={0.2}
           position={[-3, 2, 0]}
@@ -38,7 +38,7 @@ export function FloatingText() {
 
       <Float speed={2} rotationIntensity={1} floatIntensity={1.5}>
         <Text3D
-          font="https://threejs.org/examples/fonts/helvetiker_regular.typeface.json"
+          font="/fonts/helvetiker_regular.typeface.json"
           size={0.4}
           height={0.1}
           position={[2, -1, 1]}

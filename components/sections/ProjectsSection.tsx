@@ -1,12 +1,102 @@
 "use client";
 
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Github } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Accent, Reveal, SectionHeading } from "@/components/common";
-import { TiltCard } from "@/components/motion";
-import { projects } from "@/constants";
+import {
+  BackdropWord,
+  Parallax,
+  ParallaxGlow,
+  ParallaxImage,
+  ParallaxShapes,
+  ScrollTilt,
+  TiltCard,
+} from "@/components/motion";
+import { experience, projects } from "@/constants";
 import type { Project, ProjectLink } from "@/types";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
+
+/**
+ * Heading for a group of projects: an outlined index number, the company
+ * name in the hero gradient, and a rule that draws across on scroll.
+ */
+function GroupHeading({
+  index,
+  title,
+  eyebrow,
+  period,
+  count,
+}: {
+  index: number;
+  title: string;
+  eyebrow?: string;
+  period?: string;
+  count: number;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "start 45%"],
+  });
+  const titleX = useTransform(scrollYProgress, [0, 1], [-70, 0]);
+  const numberY = useTransform(scrollYProgress, [0, 1], [40, 0]);
+  const rule = useTransform(scrollYProgress, [0.2, 1], [0, 1]);
+  const on = !reduced;
+
+  return (
+    <div ref={ref} className="relative mb-8">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 pb-5">
+        <div className="flex items-end gap-4 md:gap-6">
+          <motion.span
+            aria-hidden="true"
+            style={on ? { y: numberY } : undefined}
+            className="text-outline-strong font-heading text-[clamp(3rem,7vw,5.25rem)] font-bold leading-[0.8] tracking-[-0.04em] tabular-nums"
+          >
+            {String(index).padStart(2, "0")}
+          </motion.span>
+          <div className="min-w-0">
+            {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
+            <motion.h3
+              style={on ? { x: titleX } : undefined}
+              className="text-gradient-hero w-fit font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em] pb-[0.08em]"
+            >
+              {title}
+            </motion.h3>
+          </div>
+        </div>
+        <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3.5 py-1.5 font-mono text-xs text-emerald-200/90">
+          <span
+            aria-hidden="true"
+            className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+          />
+          {period && (
+            <>
+              <span>{period}</span>
+              <span aria-hidden="true" className="text-emerald-400/50">
+                /
+              </span>
+            </>
+          )}
+          {count} {count === 1 ? "project" : "projects"}
+        </p>
+      </div>
+      {/* Base rule, plus an emerald one that draws across as you scroll. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 bottom-0 h-px bg-white/10"
+      />
+      <motion.div
+        aria-hidden="true"
+        style={on ? { scaleX: rule } : undefined}
+        className="absolute inset-x-0 bottom-0 h-px origin-left bg-gradient-to-r from-emerald-300 via-emerald-400/70 to-transparent shadow-[0_0_12px_rgba(52,211,153,0.6)]"
+      />
+    </div>
+  );
+}
 
 function ProjectLinks({
   project,
@@ -54,14 +144,11 @@ function FeaturedProjectCard({ project }: { project: Project }) {
   return (
     <article className="surface-card group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-accent/20 to-emerald-900/30">
-        <img
+        <ParallaxImage
           src={project.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
           width={1200}
           height={675}
-          className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+          className="transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
         />
         <div
           className="absolute inset-0 bg-gradient-to-t from-card via-card/10 to-transparent"
@@ -72,9 +159,9 @@ function FeaturedProjectCard({ project }: { project: Project }) {
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-emerald-400">
           {project.context}
         </p>
-        <h3 className="mt-2 font-heading text-xl md:text-2xl font-semibold text-foreground">
+        <h4 className="mt-2 font-heading text-xl md:text-2xl font-semibold text-foreground">
           {project.title}
-        </h3>
+        </h4>
         <p className="mt-2 text-muted-foreground leading-relaxed">
           {project.description}
         </p>
@@ -118,20 +205,18 @@ function SideProjectCard({ project }: { project: Project }) {
   return (
     <article className="surface-card group flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-accent/15 to-emerald-900/20">
-        <img
+        <ParallaxImage
           src={project.image}
-          alt=""
-          loading="lazy"
-          decoding="async"
           width={800}
           height={450}
-          className="h-full w-full object-cover opacity-90 transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+          strength={5}
+          className="opacity-90 transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
         />
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-heading text-lg font-semibold text-foreground">
+        <h4 className="font-heading text-lg font-semibold text-foreground">
           {project.title}
-        </h3>
+        </h4>
         <p className="text-sm text-emerald-300">{project.context}</p>
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
           {project.description}
@@ -150,15 +235,34 @@ function SideProjectCard({ project }: { project: Project }) {
 
 export function ProjectsSection() {
   const featured = projects.filter((p) => p.featured);
+  // Professional work grouped by company ("Turn · 2025 – present" → "Turn"),
+  // in the order the data lists them (most recent employer first).
+  const groups = featured.reduce<{ company: string; items: Project[] }[]>(
+    (acc, project) => {
+      const company = project.context.split(" · ")[0];
+      const group = acc.find((g) => g.company === company);
+      if (group) group.items.push(project);
+      else acc.push({ company, items: [project] });
+      return acc;
+    },
+    [],
+  );
   const side = projects.filter((p) => !p.featured);
 
   return (
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="section bg-gradient-to-b from-background to-card/30"
+      className="section overflow-x-clip bg-gradient-to-b from-background to-card/30"
     >
-      <div className="container mx-auto max-w-6xl px-5 md:px-8">
+      <BackdropWord text="Selected work" className="top-6 md:top-10" />
+      <ParallaxGlow className="-left-48 top-[18%] h-[34rem] w-[34rem]" />
+      <ParallaxGlow
+        className="-right-48 top-[55%] h-[30rem] w-[30rem]"
+        offset={160}
+      />
+      <ParallaxShapes seed={2} className="hidden md:block" count={10} />
+      <div className="container relative mx-auto max-w-6xl px-5 md:px-8">
         <Reveal>
           <SectionHeading
             id="projects-title"
@@ -174,27 +278,51 @@ export function ProjectsSection() {
           </SectionHeading>
         </Reveal>
 
-        <ul className="grid gap-6 md:grid-cols-2">
-          {featured.map((project, i) => (
-            <Reveal as="li" key={project.title} delay={(i % 2) * 80}>
-              <TiltCard maxTilt={4}>
-                <FeaturedProjectCard project={project} />
-              </TiltCard>
-            </Reveal>
-          ))}
-        </ul>
+        {groups.map(({ company, items }, gi) => {
+          const job = experience.find((e) => e.company === company);
+          return (
+            <div key={company} className={gi ? "mt-16 md:mt-20" : undefined}>
+              <GroupHeading
+                index={gi + 1}
+                title={company}
+                eyebrow={job?.role}
+                period={job ? `${job.start} – ${job.end}` : undefined}
+                count={items.length}
+              />
+              <ul className="grid gap-6 md:grid-cols-2">
+                {items.map((project, i) => (
+                  <Reveal as="li" key={project.title} delay={(i % 2) * 80}>
+                    {/* Right column drifts at its own depth on two-column layouts. */}
+                    <Parallax offset={i % 2 ? 70 : 0} minWidth={768}>
+                      <ScrollTilt>
+                        <TiltCard maxTilt={4}>
+                          <FeaturedProjectCard project={project} />
+                        </TiltCard>
+                      </ScrollTilt>
+                    </Parallax>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
 
-        <Reveal>
-          <h3 className="mt-16 mb-6 font-heading text-xl md:text-2xl font-semibold text-foreground">
-            Personal projects
-          </h3>
-        </Reveal>
+        <div className="mt-20 md:mt-24">
+          <GroupHeading
+            index={groups.length + 1}
+            title="Personal projects"
+            eyebrow="Built on my own"
+            count={side.length}
+          />
+        </div>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {side.map((project, i) => (
             <Reveal as="li" key={project.title} delay={(i % 3) * 60}>
-              <TiltCard maxTilt={5}>
-                <SideProjectCard project={project} />
-              </TiltCard>
+              <ScrollTilt angle={10}>
+                <TiltCard maxTilt={5}>
+                  <SideProjectCard project={project} />
+                </TiltCard>
+              </ScrollTilt>
             </Reveal>
           ))}
         </ul>

@@ -1,5 +1,10 @@
+import { Suspense } from "react";
 import { Navigation, Footer } from "@/components/layout";
-import { MotionProvider, ScrollProgress } from "@/components/motion";
+import {
+  MotionProvider,
+  ScrollProgress,
+  VelocityMarquee,
+} from "@/components/motion";
 import {
   HeroSection,
   AboutSection,
@@ -12,6 +17,10 @@ import {
 
 // Sections are server-rendered directly; only the hero's WebGL scene is
 // split out (see HeroSection), so there is no spinner flash or layout shift.
+// Each section sits in its own <Suspense> boundary so React hydrates them one
+// at a time and yields in between: the browser can paint the server HTML
+// right away instead of waiting for the whole page to hydrate in one block.
+// (No fallbacks: the boundaries never suspend; they only split hydration.)
 export default function HomePage() {
   return (
     <MotionProvider>
@@ -24,15 +33,53 @@ export default function HomePage() {
       </a>
       <Navigation />
       <main id="main" tabIndex={-1} className="outline-none">
-        <HeroSection />
-        <AboutSection />
-        <ExperienceSection />
-        <ProjectsSection />
-        <SkillsSection />
-        <EducationSection />
-        <ContactSection />
+        <Suspense>
+          <HeroSection />
+        </Suspense>
+        <Suspense>
+          <AboutSection />
+        </Suspense>
+        <Suspense>
+          <ExperienceSection />
+        </Suspense>
+        <Suspense>
+          <VelocityMarquee
+            rows={[
+              [
+                "TypeScript",
+                "React",
+                "Next.js",
+                "Node.js",
+                "GraphQL",
+                "PostgreSQL",
+                "MongoDB",
+              ],
+              [
+                "Internal tools",
+                "Storefronts",
+                "Real-time apps",
+                "APIs",
+                "Dashboards",
+              ],
+            ]}
+          />
+        </Suspense>
+        <Suspense>
+          <ProjectsSection />
+        </Suspense>
+        <Suspense>
+          <SkillsSection />
+        </Suspense>
+        <Suspense>
+          <EducationSection />
+        </Suspense>
+        <Suspense>
+          <ContactSection />
+        </Suspense>
       </main>
-      <Footer />
+      <Suspense>
+        <Footer />
+      </Suspense>
     </MotionProvider>
   );
 }
