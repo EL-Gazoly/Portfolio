@@ -214,7 +214,7 @@ export const projects: Project[] = [
     title: "Daftar",
     context: "Inventory & POS platform",
     description:
-      "Inventory and point-of-sale system for small businesses that run several branches and warehouses. One NestJS API keeps stock, sales, and cash consistent across every location, and an offline-first Flutter app keeps registers working when the connection drops.",
+      "Inventory and point-of-sale system for small businesses that run several branches and warehouses. One NestJS API (about 215 endpoints, 57 data models) keeps stock, sales, purchasing, and cash consistent across every location. It covers batch-tracked stock, purchase orders from draft to received, transfer requests with an approval step, manufacturing recipes with versioned ingredients, receivables, and sales, inventory, and profit-and-loss reports. An offline-first Flutter app keeps registers working when the connection drops, then syncs and resolves conflicts once it's back. JWT sessions, permission-based roles, rate limiting, activity logs, and tenant-scoped caching let many businesses share one platform safely, while background workers handle receipt PDFs and bulk sales imports so the API stays fast. A separate AI service turns sales data into insight cards for the dashboard. Ships with Docker, nginx, and Swagger API docs.",
     highlights: [
       "Built the NestJS backend as a modular monolith: about 215 endpoints and 57 Prisma models on PostgreSQL covering stock, sales, purchasing, transfers, and reports",
       "Added JWT sessions, permission-based roles, rate limiting, and tenant-scoped Redis caching so many businesses share one platform safely",

@@ -30,6 +30,7 @@ export const skillCategories: SkillCategory[] = [
     icon: Server,
     skills: [
       "Node.js",
+      "NestJS",
       "Express.js",
       "GraphQL",
       "REST",
