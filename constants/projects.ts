@@ -206,35 +206,24 @@ export const projects: Project[] = [
       },
     ],
   },
-  {
-    title: "Daftar: Inventory & POS Platform",
-    context: "Personal project · 2026",
-    description:
-      "Multi-tenant inventory and point-of-sale platform for small businesses with several branches and warehouses: a NestJS API, an offline-first Flutter app, two web dashboards, and an AI insights service.",
-    highlights: [
-      "Designed the NestJS 11 backend as a modular monolith: 30 controllers, about 215 endpoints, and 57 Prisma models on PostgreSQL covering items, stock, transactions, purchase orders, transfer requests, recipes, receivables, and reports",
-      "Secured it with JWT access and refresh tokens, permission-based RBAC (guards plus a @RequirePermissions decorator), per-user rate limiting, and tenant-scoped Redis caching",
-      "Built an offline operation queue with device management and a sync-conflict workflow, so the Flutter app keeps working without a connection",
-      "Moved heavy jobs (receipt PDFs, bulk sales CSV import) onto BullMQ workers, and shipped Docker, nginx, and Swagger-documented deployment",
-      "Added an AI insights service (FastAPI + TableGPT2) that turns sales data into dashboard insight cards, with a rule-based fallback",
-    ],
-    technologies: [
-      "NestJS",
-      "TypeScript",
-      "Prisma",
-      "PostgreSQL",
-      "Redis",
-      "BullMQ",
-      "Flutter",
-      "Docker",
-    ],
-    image: "/projects/daftar.webp",
-    featured: true,
-  },
 
   // ── Personal projects ────────────────────────────────────────────────
   // SideProjectCard shows description + tech; highlights are kept here so
   // they can be shown if the card ever renders them.
+  {
+    title: "Daftar",
+    context: "Inventory & POS platform",
+    description:
+      "Inventory and point-of-sale system for small businesses that run several branches and warehouses. One NestJS API keeps stock, sales, and cash consistent across every location, and an offline-first Flutter app keeps registers working when the connection drops.",
+    highlights: [
+      "Built the NestJS backend as a modular monolith: about 215 endpoints and 57 Prisma models on PostgreSQL covering stock, sales, purchasing, transfers, and reports",
+      "Added JWT sessions, permission-based roles, rate limiting, and tenant-scoped Redis caching so many businesses share one platform safely",
+      "Built an offline operation queue with a sync-conflict workflow, and moved receipt PDFs and bulk CSV imports to BullMQ background workers",
+    ],
+    technologies: ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "Redis", "Flutter"],
+    image: "/projects/daftar.webp",
+    featured: false,
+  },
   {
     title: "Jennessy",
     context: "Real-estate contact center",

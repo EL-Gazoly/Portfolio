@@ -6,6 +6,7 @@ import {
   Instrument_Serif,
   JetBrains_Mono,
 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Toaster } from "sonner";
 import AEFav from "@/public/icon/favicon.ico";
@@ -277,6 +278,7 @@ export default function RootLayout({
       <body className="font-sans antialiased bg-background text-foreground">
         {children}
         <Toaster position="bottom-center" />
+        <Analytics />
       </body>
     </html>
   );

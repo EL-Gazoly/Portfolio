@@ -11,6 +11,7 @@ A modern, production‑grade personal portfolio built with Next.js 15, React 19,
 - **Forms & Validation**: react-hook-form, zod (resolvers)
 - **Charts/Visualization**: recharts
 - **Notifications**: Novu
+- **Analytics**: Vercel Web Analytics
 - **Tooling**: TypeScript 5, PostCSS 8
 
 ## Features
@@ -137,7 +138,7 @@ Ensure `NOVU_SECRET_KEY` is configured in Vercel Project Settings → Environmen
 
 ## Security & Privacy
 
-- No analytics by default. Add your preferred provider if needed.
+- Page views are collected with Vercel Web Analytics. Enable it for this project in the Vercel dashboard (Analytics) so production traffic is recorded.
 - Do not commit secrets; keep them in `.env.local` and CI/CD environment settings.
 
 ## Roadmap Ideas
