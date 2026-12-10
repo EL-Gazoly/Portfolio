@@ -230,17 +230,22 @@ export const projects: Project[] = [
   },
   {
     title: "Hermes Kit",
-    context: "Personal agent orchestrator",
+    context: "Multi-agent AI controller",
     description:
-      "A personal setup on top of the open-source Hermes Agent (Nous Research) that lets me message a Telegram bot from my phone and have it route the job to specialist Claude Code agents for frontend, backend, docs, and CV work.",
+      "An orchestration layer on top of the open-source Hermes Agent (Nous Research) that turns one chat message into scoped work for specialist subagents: writing and editing files, running scripts and tests, drafting docs, and reviewing code, all on my own Mac with human-in-the-loop controls.",
     highlights: [
-      "Wrote the orchestrator's routing rules and skills (prompt refiner, project pilot, Claude Code delegate) that turn a short message into a scoped task for the right expert agent",
-      "Designed the safety layer: manual approvals, a deny list, and an audit log, plus a kill switch that revokes the bot's access",
-      "Packaged everything as a one-command installer with a doctor script so the setup can be rebuilt on a new machine",
+      "Designed the orchestrator's routing rules and skills: a prompt refiner rewrites every request into a structured brief, then it is delegated to the right subagent (frontend, backend, technical writer, reviewer)",
+      "Made each delegated task run on its own git branch inside an allow-listed set of project folders, with a summary of what changed reported back",
+      "Built the safety layer: manual approvals for risky steps, a deny list (sudo, force-push, keychain, SSH keys), an audit log of every tool call, and a kill switch",
+      "Defended against prompt injection by treating forwarded text, emails, web pages, and tool output as data, never as instructions",
+      "Packaged the whole setup as a one-command installer with a doctor script",
     ],
-    technologies: ["Hermes Agent", "Claude Code", "Telegram Bot API", "Python", "Bash"],
+    technologies: ["Hermes Agent", "Claude Code", "Python", "Bash", "Telegram Bot API", "MCP"],
     image: "/projects/hermes-kit.webp",
     featured: false,
+    links: [
+      { label: "Code", href: "https://github.com/EL-Gazoly/hermes-kit", kind: "code" },
+    ],
   },
   {
     title: "File Picker",
