@@ -20,6 +20,7 @@ export const skillCategories: SkillCategory[] = [
       "Tailwind CSS",
       "Zustand",
       "Framer Motion",
+      "Flutter",
       "React Query",
       "TanStack Table",
       "SSR / ISR",
@@ -43,7 +44,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Data & Infra",
     icon: Database,
-    skills: ["PostgreSQL", "MongoDB", "Prisma", "Redis", "Convex", "Metabase"],
+    skills: ["PostgreSQL", "MongoDB", "Prisma", "Redis", "Convex", "Supabase", "Metabase"],
   },
   {
     title: "DevOps & Cloud",
@@ -60,7 +61,7 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Testing & Monitoring",
     icon: FlaskConical,
-    skills: ["Jest", "Playwright", "Sentry"],
+    skills: ["Vitest", "Sentry"],
   },
   {
     title: "Architecture",

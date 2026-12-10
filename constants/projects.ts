@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 // Project copy, checked against each project's code and git history where it
-// was available (Turn repos, Jennessy, notion-clone, 7-Teams).
+// was available (Turn repos, Jennessy, 7-Teams).
 // Metrics come from the CV. For team codebases, bullets cover only the work
 // in the author's own commits — don't widen them without a source.
 export const projects: Project[] = [
@@ -15,7 +15,7 @@ export const projects: Project[] = [
       "Built a no-code form builder with a question maker (multiple choice, rating, date, time) that the sales team uses to file field reports",
       "Built a dashboard builder that charts those submissions to track each rep's performance and surface sales gaps across the team",
       "Built the ticketing system end to end: team chat, @mentions, in-app and email notifications, and drag-and-drop boards",
-      "Migrated the data stack to Convex + MongoDB to speed up reporting, with Metabase analytics and Excel exports",
+      "Led the piece-by-piece rewrite onto Convex, moving only the tables Metabase analyzes to MongoDB to speed up reporting, with Metabase analytics and Excel exports",
     ],
     technologies: ["Next.js", "TypeScript", "Convex", "MongoDB", "Metabase", "Clerk"],
     image: "/projects/turn-portal.webp",
@@ -220,7 +220,7 @@ export const projects: Project[] = [
       "Added JWT sessions, permission-based roles, rate limiting, and tenant-scoped Redis caching so many businesses share one platform safely",
       "Built an offline operation queue with a sync-conflict workflow, and moved receipt PDFs and bulk CSV imports to BullMQ background workers",
     ],
-    technologies: ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "Redis", "Flutter"],
+    technologies: ["NestJS", "React", "TypeScript", "Prisma", "PostgreSQL", "Redis", "Flutter"],
     image: "/projects/daftar.webp",
     featured: false,
     links: [
@@ -301,36 +301,6 @@ export const projects: Project[] = [
       {
         label: "Code",
         href: "https://github.com/EL-Gazoly/Jennessy-website",
-        kind: "code",
-      },
-    ],
-  },
-  {
-    title: "Gotion",
-    context: "Notion-style note workspace",
-    description:
-      "Notion-style workspace for writing and organizing notes, with nested pages, realtime sync, and one-click publishing.",
-    highlights: [
-      "Built a block-based editor (BlockNote) with emoji page icons and cover images uploaded through EdgeStore",
-      "Modeled nested documents in Convex with a realtime sidebar, recursive archive and restore, and a trash view",
-      "Added Cmd+K search, Clerk authentication, and publish-to-web pages with a public preview route",
-    ],
-    technologies: [
-      "Next.js",
-      "TypeScript",
-      "Convex",
-      "Clerk",
-      "BlockNote",
-      "EdgeStore",
-      "Tailwind CSS",
-    ],
-    image: "/projects/gotion.png",
-    featured: false,
-    links: [
-      { label: "Live", href: "https://gotion-five.vercel.app/", kind: "live" },
-      {
-        label: "Code",
-        href: "https://github.com/EL-Gazoly/notion-clone",
         kind: "code",
       },
     ],

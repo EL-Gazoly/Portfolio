@@ -22,5 +22,5 @@ export const impactStats = [
   { value: "4+", label: "years shipping production web apps" },
   { value: "30%", label: "faster loads on Next.js storefronts" },
   { value: "40%", label: "less time spent resolving bugs" },
-  { value: "20%", label: "SEO gain after storefront optimization" },
+  { value: "500+", label: "orders a day after scaling the stack nationwide" },
 ] as const;
