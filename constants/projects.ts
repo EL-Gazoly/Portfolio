@@ -1,7 +1,7 @@
 import type { Project } from "../types";
 
 // Project copy, checked against each project's code and git history where it
-// was available (Turn repos, Jennessy, notion-clone, 7-Teams, FileFortress).
+// was available (Turn repos, Jennessy, notion-clone, 7-Teams).
 // Metrics come from the CV. For team codebases, bullets cover only the work
 // in the author's own commits — don't widen them without a source.
 export const projects: Project[] = [
@@ -223,10 +223,57 @@ export const projects: Project[] = [
     technologies: ["NestJS", "TypeScript", "Prisma", "PostgreSQL", "Redis", "Flutter"],
     image: "/projects/daftar.webp",
     featured: false,
+    links: [
+      { label: "Marketing site", href: "https://daftar-prestige-glow.lovable.app", kind: "live" },
+      { label: "Dashboard", href: "https://daftar-swift-sync.lovable.app", kind: "live" },
+    ],
+  },
+  {
+    title: "Hermes Kit",
+    context: "Personal agent orchestrator",
+    description:
+      "A personal setup on top of the open-source Hermes Agent (Nous Research) that lets me message a Telegram bot from my phone and have it route the job to specialist Claude Code agents for frontend, backend, docs, and CV work.",
+    highlights: [
+      "Wrote the orchestrator's routing rules and skills (prompt refiner, project pilot, Claude Code delegate) that turn a short message into a scoped task for the right expert agent",
+      "Designed the safety layer: manual approvals, a deny list, and an audit log, plus a kill switch that revokes the bot's access",
+      "Packaged everything as a one-command installer with a doctor script so the setup can be rebuilt on a new machine",
+    ],
+    technologies: ["Hermes Agent", "Claude Code", "Telegram Bot API", "Python", "Bash"],
+    image: "/projects/hermes-kit.webp",
+    featured: false,
+  },
+  {
+    title: "File Picker",
+    context: "Companion tool for Hermes Kit",
+    description:
+      "A mobile-friendly web tool that lets me choose exactly which files the Hermes Telegram bot should work with. I browse a project, tick the files, and it builds a precise message for the bot, so every task starts with a clear scope instead of a vague request.",
+    highlights: [
+      "Built a phone-friendly project browser with search, a file viewer, and multi-select that turns the chosen files into a ready-to-send message for the Hermes bot",
+      "Kept it read-only by design: a GET-only Node server with token login and a cookie session, so the tool cannot modify anything",
+      "Added guards at the file boundary: symlink-escape protection so paths can't leave the project root, a hidden-folder list, secret-file filtering (env files, keys, credentials), and a 200 KB size cap",
+      "Built a Next.js and Convex web version with a shared picker component",
+    ],
+    technologies: ["Node.js", "Next.js", "TypeScript", "Convex", "Tailwind CSS"],
+    image: "/projects/file-picker.webp",
+    featured: false,
+  },
+  {
+    title: "Job Tracker",
+    context: "Job search pipeline & dashboard",
+    description:
+      "A pipeline that pulls remote and Egypt-based roles from several job boards, removes duplicates, scores each against my profile, and tracks every application and follow-up in a Next.js dashboard.",
+    highlights: [
+      "Wrote source adapters for dynamitejobs, jobicy, landingjobs, and a list of Egypt companies, with caching and de-duplication",
+      "Built scoring plus salary and region gates so only relevant roles reach the queue",
+      "Added an applications ledger, follow-up reminders, and reports, with a Next.js dashboard on top",
+    ],
+    technologies: ["Python", "Next.js", "TypeScript", "Tailwind CSS"],
+    image: "/projects/job-tracker.webp",
+    featured: false,
   },
   {
     title: "Jennessy",
-    context: "Real-estate contact center",
+    context: "Freelance · Real-estate contact center",
     description:
       "Marketing site for Jennessy, a real-estate contact center, built to turn visitors into booked calls.",
     highlights: [
@@ -275,8 +322,7 @@ export const projects: Project[] = [
     image: "/projects/gotion.png",
     featured: false,
     links: [
-      // Live link hidden: https://gotion-five.vercel.app/ returned HTTP 500
-      // (MIDDLEWARE_INVOCATION_FAILED) on 2026-12-06. Restore once redeployed.
+      { label: "Live", href: "https://gotion-five.vercel.app/", kind: "live" },
       {
         label: "Code",
         href: "https://github.com/EL-Gazoly/notion-clone",
@@ -286,49 +332,38 @@ export const projects: Project[] = [
   },
   {
     title: "KIU (Keep It Up)",
-    context: "QR-enabled public profiles",
+    context: "Freelance · QR-enabled public profiles",
     description:
-      "Digital profiles opened by QR code for quick access to contact and medical data, with location features and category roles.",
-    technologies: ["React", "GraphQL", "Strapi"],
+      "A mobile-first web app where a QR tag on a person, child, or pet opens a public profile with contact and medical details, so anyone who scans it can help right away. Owners sign in with their phone number, link tags to profiles, and control what is shown, in Arabic and English. An admin API bulk-creates and exports QR tags for printing and approves customers, and the data is protected with Supabase row-level security and signed photo URLs.",
+    highlights: [
+      "Built the customer app with React, TypeScript, Vite, Tailwind, and Framer Motion in Arabic and English, including an in-app QR scanner, profile forms, and public profile pages",
+      "Secured the data with Supabase phone-OTP sign-in and Postgres row-level security, with photos stored in a private bucket and shown through signed URLs",
+      "Built the admin API (Express) that bulk-creates up to 1,000 QR tags per request by type, exports the QR URLs as CSV for the printer, and approves customers",
+      "Migrated the backend from Strapi and Firebase auth to a single Supabase project, with SQL migrations for the schema, functions, RLS, and storage",
+    ],
+    technologies: ["React", "TypeScript", "Vite", "Supabase", "Tailwind CSS", "Express"],
     image: "/projects/kiu.webp",
     featured: false,
+    links: [{ label: "Live", href: "https://kiu-customer.vercel.app/", kind: "live" }],
   },
   {
     title: "MOO",
     context: "Anonymous social platform",
     description:
-      "Privacy-centric posting and moderation with strong session control and a real-time feed.",
-    technologies: ["Next.js", "Firebase"],
+      "A social network with no usernames and no visible like or follower counts. Every user gets a random cow persona, and at the end of the year all counts are revealed at once, a Hall of Fame crowns the herd's favourites, and a new season begins. The privacy is enforced on the server: counts are masked in the Convex query layer until the reveal, so they never reach the browser early. Posts, likes, and follows sync in real time, and yearly seasons reset the network without deleting any data.",
+    highlights: [
+      "Enforced privacy on the server: like and follower counts are masked in the Convex query layer until the reveal time, so they are absent from the API response and not just hidden in the UI",
+      "Built real-time posting, liking, and following with reactive queries and a cursor-paginated feed, with likes updated in a single transaction so counts cannot drift",
+      "Modelled yearly seasons so the reset needs no deletes or migrations, and past seasons feed the Hall of Fame",
+      "Added Clerk sign-in mapped to anonymous personas, server-side validation, and per-user rate limiting",
+      "Built the UI with shadcn/ui and Framer Motion (flip-clock countdown, dark mode, reduced-motion support) and covered the domain logic with Vitest tests",
+    ],
+    technologies: ["Next.js", "React", "TypeScript", "Convex", "Clerk", "Tailwind CSS", "Framer Motion"],
     image: "/projects/moo.webp",
     featured: false,
-  },
-  {
-    title: "File Fortress",
-    context: "Cloud file storage",
-    description:
-      "Google Drive-style cloud storage app: sign in, upload, manage, and download your files from anywhere.",
-    highlights: [
-      "Built the Express backend with Sequelize models on PostgreSQL and file uploads via Multer",
-      "Implemented sign-in with email/password, Google, and GitHub through Passport, with sessions stored in Postgres",
-      "Built the React + TypeScript + Tailwind frontend for browsing and managing files",
-    ],
-    technologies: [
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "Sequelize",
-      "Passport",
-      "React",
-      "TypeScript",
-    ],
-    image: "/projects/file-fortress.webp",
-    featured: false,
     links: [
-      {
-        label: "Code",
-        href: "https://github.com/EL-Gazoly/FileFortress",
-        kind: "code",
-      },
+      { label: "Live", href: "https://moo-roan.vercel.app/", kind: "live" },
+      { label: "Code", href: "https://github.com/EL-Gazoly/MOO", kind: "code" },
     ],
   },
 ];
