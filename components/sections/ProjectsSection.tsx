@@ -108,34 +108,40 @@ function ProjectLinks({
   if (!project.links?.length) return null;
   return (
     <div className="flex flex-wrap gap-2">
-      {project.links.map((link: ProjectLink) => (
-        <a
-          key={link.href}
-          href={link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-full border text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-            compact ? "px-3 py-1" : "px-4 py-1.5",
-            link.kind === "live"
-              ? "border-accent/50 bg-accent/10 text-emerald-300 hover:bg-accent/20 hover:border-accent"
-              : "border-white/15 text-foreground/80 hover:border-white/25 hover:text-foreground",
-          )}
-        >
-          {link.kind === "code" ? (
-            <Github className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          )}
-          {link.label}
-          <span className="sr-only">
-            {" "}
-            — {project.title} (
-            {link.kind === "code" ? "source code" : "live site"}, opens in a new
-            tab)
-          </span>
-        </a>
-      ))}
+      {project.links.map((link: ProjectLink) => {
+        const internal = link.href.startsWith("/");
+        return (
+          <a
+            key={link.href}
+            href={link.href}
+            {...(internal
+              ? {}
+              : { target: "_blank", rel: "noopener noreferrer" })}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full border text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+              compact ? "px-3 py-1" : "px-4 py-1.5",
+              link.kind === "live"
+                ? "border-accent/50 bg-accent/10 text-emerald-300 hover:bg-accent/20 hover:border-accent"
+                : "border-white/15 text-foreground/80 hover:border-white/25 hover:text-foreground",
+            )}
+          >
+            {link.kind === "code" ? (
+              <Github className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            )}
+            {link.label}
+            <span className="sr-only">
+              {" "}
+              — {project.title} (
+              {internal
+                ? "case study"
+                : `${link.kind === "code" ? "source code" : "live site"}, opens in a new tab`}
+              )
+            </span>
+          </a>
+        );
+      })}
     </div>
   );
 }
