@@ -246,6 +246,42 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "funroad",
+    context: "Personal project · Multi-tenant marketplace",
+    description:
+      "A multi-tenant marketplace where anyone can open a storefront on their own subdomain and sell digital products. Stripe Connect handles checkout, seller onboarding and payouts, and every store is isolated at the data and access layer. Shipped end to end: schema, migrations, payments, search, SEO, media storage, a custom wildcard domain, and a seeded demo with test sellers.",
+    highlights: [
+      "Designed the multi-tenancy: every seller gets a store on a wildcard subdomain (store.funroad-demo.site) that middleware maps to tenant-scoped data, with Payload's multi-tenant plugin enforcing access and one login shared across all subdomains",
+      "Integrated Stripe Connect with direct charges and a 10% platform fee: seller onboarding links, signature-verified webhooks that turn paid sessions into orders, and a buyer library that unlocks protected content only after payment",
+      "Found and fixed two production-grade defects by reading the code and the logs: an auth check that never rejected logged-out users on protected tRPC procedures, and a webhook that looked up checkout sessions on the wrong Stripe account",
+      "Migrated the data layer from MongoDB to Neon Postgres with pooled and direct connections, versioned migrations, and Vercel Blob for media, then deployed to Vercel with a purchased domain, wildcard DNS, and environment configuration",
+      "Built discovery that works: debounced full-text name search synced to the URL, category and tag filters, and ranking by damped average rating (curated) or last-30-day orders (trending)",
+      "Applied SEO across the whole site: per-page metadata, canonical URLs, Product and Organization JSON-LD, a dynamic sitemap, robots rules, noindex on private pages, and generated social preview images so every link unfurls with a cover",
+      "Shaped a retro neo-brutalist design system on Tailwind CSS 4 and shadcn/ui, with a custom logo, lifting hard-shadow cards, keyboard focus states, and reduced-motion support",
+      "Wrote the seed tooling that makes it demoable in minutes: 30 products across five stores, verified Stripe test seller accounts, credited Unsplash photos uploaded to Blob, and an in-app guide with demo logins",
+    ],
+    technologies: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Payload CMS",
+      "tRPC",
+      "TanStack Query",
+      "Neon Postgres",
+      "Stripe Connect",
+      "Vercel Blob",
+      "Tailwind CSS 4",
+      "shadcn/ui",
+    ],
+    image: "/projects/funroad.webp",
+    featured: false,
+    links: [
+      { label: "Live demo", href: "https://funroad-demo.site/", kind: "live" },
+      { label: "How it works", href: "https://funroad-demo.site/guide", kind: "live" },
+      { label: "Code", href: "https://github.com/EL-Gazoly/multitenant-ecommerce", kind: "code" },
+    ],
+  },
+  {
     title: "Daftar",
     context: "Inventory & POS platform",
     description:
