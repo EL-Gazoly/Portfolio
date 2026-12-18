@@ -89,12 +89,15 @@ export function Parallax({
  */
 export function ParallaxImage({
   src,
+  alt = "",
   width,
   height,
   className,
   strength = 10,
 }: {
   src: string;
+  /** Describe the image; leave empty only for purely decorative ones. */
+  alt?: string;
   width: number;
   height: number;
   className?: string;
@@ -118,7 +121,7 @@ export function ParallaxImage({
       >
         <img
           src={src}
-          alt=""
+          alt={alt}
           loading="lazy"
           decoding="async"
           width={width}

@@ -53,7 +53,7 @@ export function SectionHeading({
       <motion.h2
         id={id}
         style={on ? { y: titleY } : undefined}
-        className="font-heading text-[clamp(2.1rem,5vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-foreground text-balance"
+        className="font-heading text-[clamp(2.1rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-foreground text-balance"
       >
         {title}
       </motion.h2>

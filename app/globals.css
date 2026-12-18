@@ -18,7 +18,7 @@
   --muted: oklch(0.145 0 0); /* #1f2937 - Muted background */
   --muted-foreground: oklch(0.708 0 0); /* Muted text */
   --accent: oklch(0.646 0.222 162.48); /* #10b981 - Emerald green accent */
-  --accent-foreground: oklch(0.985 0 0); /* #ffffff - Accent text */
+  --accent-foreground: oklch(0.145 0 0); /* near-black: 7:1 on emerald */
   --destructive: oklch(0.577 0.245 27.325); /* Red for destructive actions */
   --destructive-foreground: oklch(0.985 0 0); /* White text on destructive */
   --border: oklch(0.205 0 0); /* #374151 - Border color */
@@ -55,7 +55,7 @@
   --muted: oklch(0.145 0 0);
   --muted-foreground: oklch(0.708 0 0);
   --accent: oklch(0.646 0.222 162.48);
-  --accent-foreground: oklch(0.985 0 0);
+  --accent-foreground: oklch(0.145 0 0);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.205 0 0);
@@ -252,6 +252,12 @@
 .text-outline {
   color: transparent;
   -webkit-text-stroke: 1px rgba(255, 255, 255, 0.11);
+}
+/* On narrow screens the backdrop word sits right behind the heading: quieter. */
+@media (max-width: 767px) {
+  .text-outline {
+    -webkit-text-stroke-color: rgba(255, 255, 255, 0.06);
+  }
 }
 .text-outline-strong {
   color: transparent;

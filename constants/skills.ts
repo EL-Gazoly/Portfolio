@@ -1,71 +1,26 @@
-import {
-  Monitor,
-  Server,
-  Database,
-  Cloud,
-  FlaskConical,
-  Layers,
-} from "lucide-react";
+import { Monitor, Server, Bot, Cloud } from "lucide-react";
 import type { SkillCategory } from "../types";
 
-// Mirrors the "Core Skills" section of the CV — keep the two in sync.
+// Mirrors the "Skills" section of the CV — keep the two in sync.
 export const skillCategories: SkillCategory[] = [
   {
-    title: "Frontend",
+    title: "Languages & frontend",
     icon: Monitor,
-    skills: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "Zustand",
-      "Framer Motion",
-      "Flutter",
-      "React Query",
-      "TanStack Table",
-      "SSR / ISR",
-    ],
+    skills: ["TypeScript", "JavaScript", "Python", "SQL", "React", "Next.js", "Tailwind CSS", "Electron", "Flutter"],
   },
   {
-    title: "Backend",
+    title: "Backend & data",
     icon: Server,
-    skills: [
-      "Node.js",
-      "NestJS",
-      "Express.js",
-      "GraphQL",
-      "REST",
-      "WebSockets",
-      "RBAC",
-      "OAuth",
-      "JWT",
-    ],
+    skills: ["Node.js", "NestJS", "GraphQL", "REST", "Prisma", "PostgreSQL", "MongoDB", "Redis", "Convex"],
   },
   {
-    title: "Data & Infra",
-    icon: Database,
-    skills: ["PostgreSQL", "MongoDB", "Prisma", "Redis", "Convex", "Supabase", "Metabase"],
+    title: "E-commerce & AI",
+    icon: Bot,
+    skills: ["Shopify Admin API", "LLM APIs", "Streaming chat UIs", "Multi-agent orchestration"],
   },
   {
-    title: "DevOps & Cloud",
+    title: "Cloud & testing",
     icon: Cloud,
-    skills: [
-      "AWS",
-      "AWS CloudFront",
-      "Docker",
-      "Docker Compose",
-      "CI/CD (GitHub Actions)",
-      "Vercel",
-    ],
-  },
-  {
-    title: "Testing & Monitoring",
-    icon: FlaskConical,
-    skills: ["Vitest", "Sentry"],
-  },
-  {
-    title: "Architecture",
-    icon: Layers,
-    skills: ["API design", "Performance optimization", "Real-time systems"],
+    skills: ["AWS", "Vercel", "Docker", "GitHub Actions", "Sentry", "Jest", "Vitest", "Playwright"],
   },
 ];

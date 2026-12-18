@@ -218,7 +218,7 @@ export function ContactSection() {
                   type="submit"
                   size="lg"
                   disabled={isSubmitting}
-                  className="btn-shine h-12 w-full bg-accent text-base font-semibold text-black shadow-[0_0_40px_-10px_rgba(16,185,129,0.7)] hover:bg-emerald-400"
+                  className="btn-shine h-12 w-full bg-accent text-base font-semibold text-black shadow-[0_10px_30px_-12px_rgba(16,185,129,0.5)] hover:bg-emerald-400"
                 >
                   <Send className="h-4 w-4" aria-hidden="true" />
                   {isSubmitting ? "Sending…" : "Send message"}
@@ -229,7 +229,7 @@ export function ContactSection() {
               asChild
               variant="outline"
               size="lg"
-              className="h-11 w-full border-white/15 bg-white/[0.03] hover:bg-accent/10 hover:border-accent sm:w-auto"
+              className="h-11 w-full border-white/15 bg-white/[0.03] hover:bg-accent/10 hover:text-foreground hover:border-accent sm:w-auto"
             >
               <a
                 href={profile.resume}

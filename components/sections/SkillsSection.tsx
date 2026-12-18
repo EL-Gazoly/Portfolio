@@ -130,7 +130,7 @@ export function SkillsSection() {
                               shown: { opacity: 1, scale: 1, y: 0 },
                             }}
                             whileHover={{ y: -2 }}
-                            className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-foreground/85 transition-colors hover:border-accent/50 hover:text-emerald-200"
+                            className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-sm text-foreground/80 transition-colors hover:border-accent/50 hover:text-emerald-300"
                           >
                             {skill}
                           </motion.li>

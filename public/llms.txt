@@ -1,0 +1,19 @@
+# Adham El-Gazoly
+
+> Senior full-stack engineer based in Cairo, Egypt (UTC+2), working remotely with a US team. 5 years shipping production web apps end to end in TypeScript, Next.js, Node.js, PostgreSQL and Shopify, with AI in production.
+
+## About
+
+- Sole engineer on Turn Portal (Turn, Jan 2025 to present): one internal app for sales, ops and HR used by 70 staff, replacing 100 tools and spreadsheets.
+- Migrated a 91-table production system to Convex with zero downtime, cutting hosting from ~$220 to $25/mo.
+- Kept turnnow.me stable through 47K+ orders, $3.8M in sales and a 300-order, $28K peak day.
+- Front-end engineer at Corporatica (Jun 2024 to Jan 2025): AI data-analyst chatbot and AI image generation with mask-based editing.
+- Full-stack engineer at Bright Vision Tech (2022 to 2024): VR classroom suite on Electron and React, then GraphQL on AWS.
+- B.Sc. Computer Science, Ain Shams University, 2023.
+
+## Links
+
+- [Portfolio](https://www.adhamelgazoly.com/): experience, projects, skills and contact form
+- [Résumé (PDF)](https://www.adhamelgazoly.com/Adham-ElGazoly-Resume.pdf)
+- [GitHub](https://github.com/EL-Gazoly)
+- [LinkedIn](https://www.linkedin.com/in/adham-elgazoly-075385190/)

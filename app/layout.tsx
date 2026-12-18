@@ -9,6 +9,14 @@ import {
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Toaster } from "sonner";
+import {
+  OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  structuredData,
+} from "@/lib/seo";
 import AEFav from "@/public/icon/favicon.ico";
 import AEFav16 from "@/public/icon/favicon-16x16.png";
 import AEFav32 from "@/public/icon/favicon-32x32.png";
@@ -37,11 +45,6 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
 });
 
-const SITE_TITLE =
-  "Adham El-Gazoly | Full-Stack Developer (TypeScript, React/Next.js, Node.js)";
-const SITE_DESCRIPTION =
-  "Full-stack developer with 4+ years building fast, scalable web apps in TypeScript, React/Next.js, Node.js, PostgreSQL and MongoDB. Shipped 30% faster storefront loads, a 20% SEO gain and 40% faster bug resolution. Open to full-stack and frontend roles.";
-
 const dmSans = DM_Sans({
   subsets: ["latin"],
   display: "swap",
@@ -49,72 +52,50 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: SITE_TITLE,
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
   keywords: [
     "Adham El-Gazoly",
-    "Adham ElGazoly",
+    "Senior Full-Stack Engineer",
     "Full Stack Developer",
-    "Software Engineer",
-    "React Developer",
     "Next.js Developer",
-    "JavaScript",
+    "React Developer",
     "TypeScript",
     "Node.js",
-    "Web Development",
-    "Frontend Developer",
-    "Backend Developer",
-    "Portfolio",
-    "Cairo Developer",
-    "Egypt Developer",
-    "PostgreSQL",
-    "MongoDB",
-    "Convex",
+    "Shopify Developer",
     "Remote Developer",
+    "Cairo Developer",
+    "Portfolio",
   ],
-  authors: [{ name: "Adham El-Gazoly", url: "https://www.adhamelgazoly.com" }],
-  creator: "Adham El-Gazoly",
-  publisher: "Adham El-Gazoly",
-  formatDetection: {
-    email: false,
-    address: false,
-    telephone: false,
-  },
-  metadataBase: new URL("https://www.adhamelgazoly.com"),
-  alternates: {
-    canonical: "/",
-  },
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  formatDetection: { email: false, address: false, telephone: false },
+  alternates: { canonical: "/" },
   openGraph: {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    url: "https://www.adhamelgazoly.com/",
-    siteName: "Adham El-Gazoly",
-    images: [
-      {
-        url: "https://www.adhamelgazoly.com/og-cover.png",
-        width: 1200,
-        height: 630,
-        alt: "Adham El-Gazoly — Full-Stack Developer portfolio",
-      },
-    ],
-    locale: "en_US", // underscore for OG/WhatsApp
+    url: "/",
+    siteName: SITE_NAME,
+    images: [OG_IMAGE],
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ["https://www.adhamelgazoly.com/og-cover.png"],
+    images: [OG_IMAGE.url],
     creator: "@elgazoly_m",
   },
   robots: {
     index: true,
     follow: true,
-    nocache: false,
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -128,24 +109,11 @@ export const metadata: Metadata = {
     ],
     shortcut: AEFav.src,
     apple: [
-      {
-        url: "/icon/apple-touch-icon.png",
-        sizes: "180x180",
-        type: "image/png",
-      },
-    ],
-    other: [
-      {
-        rel: "icon",
-        url: AEFav.src,
-        type: "image/x-icon",
-      },
+      { url: "/icon/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
     ],
   },
   manifest: "/site.webmanifest",
-  verification: {},
   category: "technology",
-  classification: "Portfolio",
   referrer: "origin-when-cross-origin",
 };
 
@@ -168,111 +136,13 @@ export default function RootLayout({
       style={{ overflowX: "hidden" }}
     >
       <head>
-        {/* Favicon fallback */}
-        <link rel="icon" type="image/x-icon" href="/icon/favicon.ico" />
+        {/* Open Graph, Twitter, icons and the manifest come from `metadata`
+            above, so none of them are repeated here. */}
 
-        {/* Web App Manifest */}
-        <link rel="manifest" href="/site.webmanifest" />
-
-        {/* --- Explicit OG/Twitter tags for WhatsApp --- */}
-        <meta property="og:title" content={SITE_TITLE} />
-        <meta property="og:description" content={SITE_DESCRIPTION} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.adhamelgazoly.com/" />
-        <meta property="og:site_name" content="Adham El-Gazoly" />
-        <meta property="og:locale" content="en_US" />
-
-        {/* Image – JPEG, absolute HTTPS */}
-        <meta
-          property="og:image"
-          content="https://www.adhamelgazoly.com/og-cover.png"
-        />
-        <meta
-          property="og:image:secure_url"
-          content="https://www.adhamelgazoly.com/og-cover.png"
-        />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta
-          property="og:image:alt"
-          content="Adham El-Gazoly — Full-Stack Developer portfolio"
-        />
-        <meta property="og:image:type" content="image/png" />
-
-        {/* Twitter Card */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={SITE_TITLE} />
-        <meta name="twitter:description" content={SITE_DESCRIPTION} />
-        <meta
-          name="twitter:image"
-          content="https://www.adhamelgazoly.com/og-cover.png"
-        />
-        <meta name="twitter:creator" content="@elgazoly_m" />
-
-        {/* PWA/Apple */}
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="Adham El-Gazoly" />
-
-        {/* Additional SEO meta */}
-        <meta name="geo.region" content="EG-C" />
-        <meta name="geo.placename" content="Cairo" />
-        <meta name="geo.position" content="30.0444;31.2357" />
-        <meta name="ICBM" content="30.0444, 31.2357" />
-
-        {/* Language alternative */}
-        <link
-          rel="alternate"
-          hrefLang="en"
-          href="https://www.adhamelgazoly.com/"
-        />
-
-        {/* Structured Data - JSON-LD */}
+        {/* Structured data: Person, WebSite and ProfilePage. */}
         <script
           type="application/ld+json"
-          // Keep in sync with OG/twitter above
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: "Adham El-Gazoly",
-              alternateName: "Adham ElGazoly",
-              url: "https://www.adhamelgazoly.com/",
-              jobTitle: "Full-Stack Developer",
-              description: SITE_DESCRIPTION,
-              worksFor: { "@type": "Organization", name: "Turn" },
-              alumniOf: {
-                "@type": "CollegeOrUniversity",
-                name: "Ain Shams University",
-              },
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Cairo",
-                addressCountry: "Egypt",
-              },
-              email: "elgazoly11@gmail.com",
-              sameAs: [
-                "https://github.com/EL-Gazoly",
-                "https://www.linkedin.com/in/adham-elgazoly-075385190/",
-              ],
-              knowsAbout: [
-                "TypeScript",
-                "React",
-                "Next.js",
-                "Node.js",
-                "GraphQL",
-                "PostgreSQL",
-                "MongoDB",
-                "Convex",
-                "AWS",
-                "Docker",
-                "Web performance",
-                "Real-time systems",
-              ],
-              image: "https://www.adhamelgazoly.com/icon/android-chrome-512x512.png",
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
       <body className="font-sans antialiased bg-background text-foreground">
