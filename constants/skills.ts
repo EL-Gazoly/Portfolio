@@ -11,16 +11,16 @@ export const skillCategories: SkillCategory[] = [
   {
     title: "Backend & data",
     icon: Server,
-    skills: ["Node.js", "NestJS", "GraphQL", "REST", "Prisma", "PostgreSQL", "MongoDB", "Redis", "Convex"],
+    skills: ["Node.js", "NestJS", "GraphQL", "REST", "gRPC", "Prisma", "PostgreSQL", "MongoDB", "Redis", "Convex", "Kafka", "Event-driven systems"],
   },
   {
     title: "E-commerce & AI",
     icon: Bot,
-    skills: ["Shopify Admin API", "LLM APIs", "Streaming chat UIs", "Multi-agent orchestration"],
+    skills: ["Shopify Admin API", "LLM APIs", "Streaming chat UIs", "Multi-agent orchestration", "Vector search (pgvector)", "Local LLMs (Ollama)"],
   },
   {
     title: "Cloud & testing",
     icon: Cloud,
-    skills: ["AWS", "Vercel", "Docker", "GitHub Actions", "Sentry", "Jest", "Vitest", "Playwright"],
+    skills: ["AWS", "Vercel", "Docker", "Kubernetes", "Terraform", "GitHub Actions", "OpenTelemetry", "Prometheus & Grafana", "Sentry", "k6", "Jest", "Vitest", "Playwright"],
   },
 ];

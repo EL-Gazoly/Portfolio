@@ -211,6 +211,41 @@ export const projects: Project[] = [
   // SideProjectCard shows description + tech; highlights are kept here so
   // they can be shown if the card ever renders them.
   {
+    title: "Openrole",
+    context: "Job board & systems-design showcase",
+    description:
+      "A public job board I built in ten phases to prove, with benchmarks, how a system holds up as it grows: Postgres replication, sharding and failover (7 primary kills under load, 0 acknowledged writes lost), six services on a 3-broker Kafka cluster, zero-failure Helm rollouts, Terraform and canary CI/CD, tracing and chaos tests, and local AI search. Every phase has a decision log and an honest failure write-up. It runs live on one small VPS.",
+    highlights: [
+      "Replication and failover: built a Patroni, etcd and HAProxy cluster and killed the primary 7 times under an 8-writer load with 0 acknowledged writes lost and writes back in 17.8 to 21.1 s; restored 2,000 of 2,000 rows by point-in-time recovery",
+      "Partitioning and sharding at 2M rows per table: a time-range aggregate dropped from 86 ms to 15 ms (full-text search got slower, 9 to 33 ms, and I wrote that down too); a 64-bucket shard directory moves 24.8% of keys when going from 3 to 4 shards, against 74.6% for hash-mod-N",
+      "Event-driven core: six services on a 3-broker KRaft Kafka cluster with a transactional outbox and inbox, retry and dead-letter topics and a saga with compensation; a retry storm of 1,000 requests produced exactly 100 applications, and a broker restart under acks=all lost 0 of 41,545 acknowledged messages",
+      "Kubernetes delivery: one Helm chart on a kind cluster; a rolling update under load served 8,443 requests with 0 failed, a bad release rolled back in 11.5 s with all 601 applications still submitted, and the autoscaler took two services from 2 to 4 pods in about 45 s at 10x load",
+      "Infrastructure as code and CI/CD: six Terraform modules (staging and production, applied against a local AWS emulator) and GitHub Actions with a canary stage that failed 390 of 390 requests from a build that passed readiness but returned 500s, and aborted in 33 s",
+      "Observability and chaos: Prometheus, Alertmanager, Jaeger and a 25-panel Grafana dashboard with one trace per application across HTTP, gRPC and Kafka; chaos tests exposed a real bug (323 of 325 compensated applications left orphan scores), fixed with a tombstone, and traced idle CPU to a kafkajs timer, cutting it from 45 to 14 millicores",
+      "Local AI search: pgvector with open-weights embeddings reached precision@10 of 0.855 against 0.312 for the earlier hashed-vector baseline on a labelled set (synthetic, and stated as such); an HNSW index answered in 3.6 ms p50 at 0.987 recall, and I found and flagged keyword stuffing that beat the match score",
+      "Search-ready front end: real 404 and 410 status codes, JobPosting JSON-LD, per-page metadata and generated social cover images, a custom design system and logo, and 100 on all four Lighthouse categories on the live site; shipped over automatic HTTPS with a hardened host and nightly backups with a tested restore",
+    ],
+    technologies: [
+      "Next.js",
+      "NestJS",
+      "TypeScript",
+      "PostgreSQL",
+      "Kafka",
+      "gRPC",
+      "Kubernetes",
+      "Terraform",
+      "OpenTelemetry",
+      "pgvector",
+      "Docker",
+    ],
+    image: "/projects/openrole.webp",
+    featured: false,
+    links: [
+      { label: "openrole-jobs.xyz", href: "https://openrole-jobs.xyz", kind: "live" },
+      { label: "Architecture", href: "/openrole", kind: "live" },
+    ],
+  },
+  {
     title: "Daftar",
     context: "Inventory & POS platform",
     description:
