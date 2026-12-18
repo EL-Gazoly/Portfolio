@@ -15,7 +15,7 @@ export const projects: Project[] = [
       "Built a no-code form builder with a question maker (multiple choice, rating, date, time) that the sales team uses to file field reports",
       "Built a dashboard builder that charts those submissions to track each rep's performance and surface sales gaps across the team",
       "Built the ticketing system end to end: team chat, @mentions, in-app and email notifications, and drag-and-drop boards",
-      "Led the piece-by-piece rewrite onto Convex, moving only the tables Metabase analyzes to MongoDB to speed up reporting, with Metabase analytics and Excel exports",
+      "Migrated a 91-table production system to Convex with zero downtime, cutting hosting from ~$220 to $25/mo",
     ],
     technologies: ["Next.js", "TypeScript", "Convex", "MongoDB", "Metabase", "Clerk"],
     image: "/projects/turn-portal.webp",
@@ -56,10 +56,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: "turnnow: Headless Shopify Store",
+    title: "turnnow: Shopify Storefront",
     context: "Turn · 2025 – present",
     description:
-      "Headless Next.js codebase that runs Turn's Shopify stores, including turnnow, on the Storefront API.",
+      "Next.js codebase that runs Turn's Shopify stores, including turnnow, with Shopify as the commerce service. 47K+ orders and $3.8M in sales kept stable, peaking at 300 orders and $28K in a day.",
     highlights: [
       "Cut page load times by 30% on the Next.js storefronts",
       "Built order tracking end to end: a tracking page and an API route that looks orders up by order ID or email through the Shopify Admin API",

@@ -62,13 +62,13 @@ function GroupHeading({
             {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
             <motion.h3
               style={on ? { x: titleX } : undefined}
-              className="text-gradient-hero w-fit font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em] pb-[0.08em]"
+              className="text-gradient-hero w-fit font-heading text-[clamp(1.75rem,4vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.03em] pb-[0.08em]"
             >
               {title}
             </motion.h3>
           </div>
         </div>
-        <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3.5 py-1.5 font-mono text-xs text-emerald-200/90">
+        <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/[0.06] px-3.5 py-1.5 font-mono text-xs text-emerald-300">
           <span
             aria-hidden="true"
             className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
@@ -118,8 +118,8 @@ function ProjectLinks({
             "inline-flex items-center gap-1.5 rounded-full border text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
             compact ? "px-3 py-1" : "px-4 py-1.5",
             link.kind === "live"
-              ? "border-accent/50 bg-accent/10 text-emerald-200 hover:bg-accent/20 hover:border-accent"
-              : "border-white/15 text-foreground/85 hover:border-white/40 hover:text-foreground",
+              ? "border-accent/50 bg-accent/10 text-emerald-300 hover:bg-accent/20 hover:border-accent"
+              : "border-white/15 text-foreground/80 hover:border-white/25 hover:text-foreground",
           )}
         >
           {link.kind === "code" ? (
@@ -146,6 +146,7 @@ function FeaturedProjectCard({ project }: { project: Project }) {
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-accent/20 to-emerald-900/30">
         <ParallaxImage
           src={project.image}
+          alt={`Screenshot of ${project.title}`}
           width={1200}
           height={675}
           className="transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
@@ -156,7 +157,7 @@ function FeaturedProjectCard({ project }: { project: Project }) {
         />
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-7">
-        <p className="font-mono text-[0.7rem] uppercase tracking-[0.16em] text-emerald-400">
+        <p className="font-mono text-xs uppercase tracking-[0.16em] text-emerald-400">
           {project.context}
         </p>
         <h4 className="mt-2 font-heading text-xl md:text-2xl font-semibold text-foreground">
@@ -167,7 +168,7 @@ function FeaturedProjectCard({ project }: { project: Project }) {
         </p>
 
         {project.highlights && (
-          <ul className="mt-4 space-y-2 text-sm md:text-[0.95rem] text-foreground/85">
+          <ul className="mt-4 space-y-2 text-sm md:text-[0.95rem] text-foreground/80">
             {project.highlights.map((item) => (
               <li key={item} className="flex gap-2.5">
                 <span
@@ -207,6 +208,7 @@ function SideProjectCard({ project }: { project: Project }) {
       <div className="relative aspect-[16/9] overflow-hidden bg-gradient-to-br from-accent/15 to-emerald-900/20">
         <ParallaxImage
           src={project.image}
+          alt={`Screenshot of ${project.title}`}
           width={800}
           height={450}
           strength={5}
@@ -221,7 +223,7 @@ function SideProjectCard({ project }: { project: Project }) {
         <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
           {project.description}
         </p>
-        <p className="mt-3 text-xs text-foreground/70">
+        <p className="mt-3 text-xs text-foreground/80">
           <span className="sr-only">Tech stack: </span>
           {project.technologies.join(" · ")}
         </p>

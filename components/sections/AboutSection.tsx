@@ -1,6 +1,6 @@
 "use client";
 
-import { Gauge, Workflow, Radio, Users } from "lucide-react";
+import { Gauge, Workflow, Bot, Search } from "lucide-react";
 import { Accent, Reveal, SectionHeading } from "@/components/common";
 import {
   Parallax,
@@ -13,23 +13,23 @@ import {
 const strengths = [
   {
     icon: Gauge,
-    title: "Performance you can measure",
-    body: "Optimized Next.js storefronts for 30% faster loads and a 20% SEO gain; a UI rebuild at Corporatica made the site 25% faster and lifted conversion 15%.",
+    title: "Production scale you can measure",
+    body: "Kept turnnow.me stable through 47K+ orders, $3.8M in sales and a 300-order, $28K peak day (Redis, CDN), and migrated a 91-table production system to Convex with zero downtime, cutting hosting from ~$220 to $25/mo.",
   },
   {
     icon: Workflow,
     title: "End-to-end ownership",
-    body: "Built Turn's ticketing system from database to UI — team chat, in-app and email notifications, @mentions, and drag-and-drop task management.",
+    body: "Sole engineer on Turn Portal: one internal app for sales, ops and HR, used by 70 staff and replacing 100 tools and spreadsheets, with role-based access control (20 roles, 170 routes) and a no-code form and dashboard builder.",
   },
   {
-    icon: Radio,
-    title: "Real-time systems at scale",
-    body: "Shipped live streaming, recording, and real-time collaboration for a VR classroom app, and scaled infrastructure from individual states to nationwide across the US.",
+    icon: Bot,
+    title: "AI in production",
+    body: "Built an AI data-analyst chatbot that streams answers and charts from uploaded spreadsheets, and shipped AI image generation with mask-based editing, where users paint the area to change.",
   },
   {
-    icon: Users,
-    title: "Raises the team around me",
-    body: "Trained junior developers and led open-source workshops. Refactoring legacy systems at Turn cut bug-resolution time by 40%.",
+    icon: Search,
+    title: "Search and storefront results",
+    body: "Made turn.me readable to crawlers and AI search (crawler check 198 passed / 127 failed → 354 / 0), and built Shopify order tracking that cut “where is my order” tickets by 60%.",
   },
 ];
 
@@ -62,28 +62,25 @@ export function AboutSection() {
             />
             <div className="space-y-4 text-base md:text-lg text-muted-foreground leading-relaxed text-pretty">
               <p>
-                I&apos;m a full-stack developer with{" "}
+                I&apos;m a senior full-stack engineer with{" "}
                 <strong className="font-semibold text-foreground">
-                  4+ years
+                  5 years
                 </strong>{" "}
-                of experience building web apps in TypeScript, React/Next.js,
-                Node.js, PostgreSQL, and MongoDB — plus Convex, Metabase, AWS,
-                and Docker when the job calls for them.
+                of experience shipping production web apps end to end, as the
+                sole engineer or sole front-end engineer in my last three
+                roles.
               </p>
               <p>
                 Right now I&apos;m at{" "}
-                <span className="text-foreground">Turn</span>, where I build the
-                internal tools the company runs on and the storefront customers
-                shop from. Before that I shipped AI features at Corporatica and
-                real-time VR classroom software at Bright Vision Tech.
+                <span className="text-foreground">Turn</span>, where I built
+                Turn Portal, the internal app for sales, ops and HR, and keep
+                the turnnow.me storefront stable at scale. Before that I
+                shipped AI features at Corporatica and a VR classroom suite at
+                Bright Vision Tech.
               </p>
               <p>
-                I&apos;m looking for a{" "}
-                <span className="text-foreground">
-                  full-stack or frontend role focused on performance and
-                  scalability
-                </span>
-                .
+                I work remotely with a US team: written specs, PR reviews, and
+                async collaboration across time zones.
               </p>
             </div>
           </Reveal>

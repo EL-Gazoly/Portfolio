@@ -47,12 +47,12 @@ export default function HomePage() {
             rows={[
               [
                 "TypeScript",
-                "React",
                 "Next.js",
                 "Node.js",
                 "GraphQL",
                 "PostgreSQL",
-                "MongoDB",
+                "Redis",
+                "Shopify",
               ],
               [
                 "Internal tools",

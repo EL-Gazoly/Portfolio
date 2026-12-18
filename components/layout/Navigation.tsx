@@ -83,8 +83,8 @@ export function Navigation() {
               className={cn(
                 "relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 active === href
-                  ? "text-emerald-200"
-                  : "text-foreground/75 hover:text-foreground",
+                  ? "text-emerald-300"
+                  : "text-foreground/80 hover:text-foreground",
               )}
             >
               {active === href && (
@@ -102,7 +102,7 @@ export function Navigation() {
             href={profile.resume}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-3 inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-medium text-emerald-200 transition-colors hover:bg-accent/10 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="ml-3 inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-medium text-emerald-300 transition-colors hover:bg-accent/10 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <FileText className="h-4 w-4" aria-hidden="true" />
             Resume
@@ -149,7 +149,7 @@ export function Navigation() {
                       "block rounded-xl px-4 py-3 text-base font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       active === href
                         ? "bg-accent/10 text-accent"
-                        : "text-foreground/85",
+                        : "text-foreground/80",
                     )}
                   >
                     {label}

@@ -4,14 +4,19 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Accent, Reveal, SectionHeading } from "@/components/common";
-import { BackdropWord, ScrollSlide } from "@/components/motion";
+import { BackdropWord, Counter, ScrollSlide } from "@/components/motion";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { experience } from "@/constants";
+import { experience, turnStats } from "@/constants";
 
-/** Wrap percentages in the copy so recruiters' eyes land on the numbers. */
+// Numbers like 47K+, $3.8M, 1.28M, ~$220, 91-table, 354 / 0.
+const METRIC = String.raw`(?<![\w$])\$?\d+(?:[.,]\d+)*(?:[KM]\+?|\+)?(?:%|\/month)?(?![\w])`;
+
+/** Wrap the numbers in the copy so recruiters' eyes land on them. */
 function emphasizeMetrics(text: string) {
-  return text.split(/(\d+%)/g).map((part, i) =>
-    /^\d+%$/.test(part) ? (
+  const split = new RegExp(`(${METRIC})`, "g");
+  const only = new RegExp(`^${METRIC}$`);
+  return text.split(split).map((part, i) =>
+    only.test(part) ? (
       <strong key={i} className="font-semibold text-emerald-300">
         {part}
       </strong>
@@ -65,6 +70,35 @@ export function ExperienceSection() {
             Three companies, one thread: production software that people rely on
             every day.
           </SectionHeading>
+        </Reveal>
+
+        <Reveal>
+          <section aria-labelledby="turn-numbers-title" className="mb-10 md:mb-12">
+            <h3
+              id="turn-numbers-title"
+              className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-emerald-300"
+            >
+              Turn by the numbers
+            </h3>
+            <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md md:grid-cols-4">
+              {turnStats.map((stat) => (
+                <div
+                  key={stat.label}
+                  className="flex flex-col-reverse bg-background/75 px-5 py-5"
+                >
+                  <dt className="mt-1.5 text-xs md:text-sm leading-snug text-muted-foreground">
+                    {stat.label}
+                  </dt>
+                  <dd className="font-heading text-3xl md:text-4xl font-semibold tracking-tight text-gradient-accent">
+                    <Counter value={stat.value} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-2 text-xs text-muted-foreground">
+              Orders and sales are from Shopify; search figures are from Search Console.
+            </p>
+          </section>
         </Reveal>
 
         <ol

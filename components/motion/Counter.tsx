@@ -11,9 +11,10 @@ export function Counter({
   value: string;
   className?: string;
 }) {
-  const match = value.match(/^(\d+)(.*)$/);
-  const target = match ? Number(match[1]) : 0;
-  const suffix = match ? match[2] : "";
+  const match = value.match(/^(\D*)(\d+)(.*)$/);
+  const prefix = match ? match[1] : "";
+  const target = match ? Number(match[2]) : 0;
+  const suffix = match ? match[3] : "";
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const reduce = useReducedMotion();
@@ -35,6 +36,7 @@ export function Counter({
   if (!match) return <span className={className}>{value}</span>;
   return (
     <span ref={ref} className={className}>
+      {prefix}
       {display}
       {suffix}
     </span>
